@@ -1,5 +1,7 @@
 # Judges & brands
 
+Panels by competition and confirmed social/website links table: [Judges](judges.md).
+
 Checked December 30, 2026, ~10:12–10:30 PM EST, public sources only. Official source: https://maxim-competitions.com/paradise-in-frame ("Judges subject to change"). The official page's Instagram links resolved for all five judges — those are the Confirmed Instagram anchors.
 
 ## Judges
