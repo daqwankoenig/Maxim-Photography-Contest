@@ -36,7 +36,7 @@ Every factual claim carries, where feasible, a **value, source, date/time checke
 - [Passport](docs/passport.md) — prize, status, unknowns (no confirmed standings yet)
 - [Focus](docs/focus.md) — prize, status, unknowns (no confirmed standings yet)
 - [Judges & brands](docs/judges-and-brands.md) — verified judges, Maxim, Maxim Next, IVY Swimwear
-- [Competitors](docs/competitors.md) — public leaderboard names and graded social accounts
+- [Participants & standings data](docs/participants.md) — how participants/snapshots data works, coverage, privacy rules
 - [Methodology](docs/methodology.md) — evidence standards and privacy rules
 - [Repository workflow](docs/repository-workflow.md) — branch, pull request, checks, merge, verify
 - [Timeline](docs/timeline.md) — dated research log
