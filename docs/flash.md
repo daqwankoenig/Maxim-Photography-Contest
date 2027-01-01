@@ -22,7 +22,7 @@ Official panel listed Jan 1, 2027 ("Judges subject to change"), checked ~4:22 PM
 - **Josh Ryan** — Fashion & Editorial Photographer
 - **Karin Agstam** — Maxim Cover Stylist, Emmy-nominated Producer
 
-Source: https://maxim-flash.com/ (official landing page, "The Judges" section). Confidence: High for panel membership as listed; rubric/scoring weights **Unknown**. See [Judges & brands](judges-and-brands.md).
+Source: https://maxim-flash.com/ (official landing page, "The Judges" section). Confidence: High for panel membership as listed; rubric/scoring weights **Unknown**. See [Judges](judges.md) for panels and confirmed links, and [Judges & brands](judges-and-brands.md).
 
 ## Tracked pools
 

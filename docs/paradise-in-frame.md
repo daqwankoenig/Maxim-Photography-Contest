@@ -12,7 +12,7 @@ $20,000 professional/freelance contract, IVY Swimwear photoshoot experience, swi
 
 ## Judges (subject to change)
 
-Linda Chiou (Founder & CEO, IVY Swimwear), Josh Ryan (fashion/editorial photographer), Karin Agstam (Maxim Cover Stylist / Fashion Director, Emmy-nominated producer), Elizabeth Nguyen (2019 Maxim Cover Girl), Lexi Thea judging as Lexi Kaleiia (2023 Maxim Cover Girl). Full verified detail: [Judges & brands](judges-and-brands.md).
+Linda Chiou (Founder & CEO, IVY Swimwear), Josh Ryan (fashion/editorial photographer), Karin Agstam (Maxim Cover Stylist / Fashion Director, Emmy-nominated producer), Elizabeth Nguyen (2019 Maxim Cover Girl), Lexi Thea judging as Lexi Kaleiia (2023 Maxim Cover Girl). Panels and confirmed links: [Judges](judges.md). Full verified detail: [Judges & brands](judges-and-brands.md).
 
 ## Tracked pools
 
