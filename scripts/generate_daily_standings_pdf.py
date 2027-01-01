@@ -13,9 +13,10 @@ standings, so readers can download only the competition they want.
 Neutral public release: every listed contestant in each confirmed pool
 (latest snapshot per pool, earlier rounds of the same pool superseded),
 including ranks outside the top 10 (wild-card routes can still move
-them up). Pool names from the data are never printed; groups get
-neutral numbered labels. No contestant is highlighted. Rank,
-contestant, and profile link only -- no vote gaps or totals (absolute
+them up). Each competition opens with a "Pool leaders" podium
+infographic -- 1st/2nd/3rd of every pool as medal cards -- followed by
+the full standings tables. Pool names from the data are never printed;
+groups get neutral numbered labels. No vote gaps or totals (absolute
 totals are not published by Maxim). Competitions with no confirmed
 standings are omitted and noted on the bundled cover.
 """
@@ -50,6 +51,14 @@ ROW_ALT = (0.95, 0.96, 0.97)
 HEADER_BG = (0.16, 0.21, 0.29)
 LINK_BLUE = (0.10, 0.32, 0.62)
 RULE_GREY = (0.82, 0.84, 0.87)
+CARD_BG = (0.97, 0.97, 0.98)
+# Podium medal colors: rank -> (fill, dark ink for text on the fill)
+MEDALS = {
+    1: ((0.85, 0.68, 0.28), (0.30, 0.22, 0.04)),   # gold
+    2: ((0.76, 0.78, 0.82), (0.25, 0.27, 0.32)),   # silver
+    3: ((0.76, 0.52, 0.34), (0.32, 0.18, 0.08)),   # bronze
+}
+MEDAL_LABELS = {1: "1ST", 2: "2ND", 3: "3RD"}
 
 
 def parse_checked(value):
@@ -150,6 +159,40 @@ class Pdf:
         self.ops.append(f"{self._color(color)} {x:.1f} {y_top - h:.1f} "
                         f"{w:.1f} {h:.1f} re f")
 
+    def stroke_rect(self, x, y_top, w, h, color, weight=0.7):
+        self.ops.append(f"{self._color(color, stroke=True)} {weight} w "
+                        f"{x:.1f} {y_top - h:.1f} {w:.1f} {h:.1f} re S")
+
+    def segment(self, x1, y1, x2, y2, color=RULE_GREY, weight=0.8):
+        self.ops.append(f"{self._color(color, stroke=True)} {weight} w "
+                        f"{x1:.1f} {y1:.1f} m {x2:.1f} {y2:.1f} l S")
+
+    def circle(self, cx, cy, r, color):
+        k = 0.5523 * r  # bezier approximation constant
+        self.ops.append(
+            f"{self._color(color)} {cx + r:.1f} {cy:.1f} m "
+            f"{cx + r:.1f} {cy + k:.1f} {cx + k:.1f} {cy + r:.1f} "
+            f"{cx:.1f} {cy + r:.1f} c {cx - k:.1f} {cy + r:.1f} "
+            f"{cx - r:.1f} {cy + k:.1f} {cx - r:.1f} {cy:.1f} c "
+            f"{cx - r:.1f} {cy - k:.1f} {cx - k:.1f} {cy - r:.1f} "
+            f"{cx:.1f} {cy - r:.1f} c {cx + k:.1f} {cy - r:.1f} "
+            f"{cx + r:.1f} {cy - k:.1f} {cx + r:.1f} {cy:.1f} c f")
+
+    @staticmethod
+    def text_w(s, size, bold=False):
+        return len(str(s)) * size * (0.58 if bold else 0.52)
+
+    def text_center(self, cx, y, s, size=10, bold=False, color=INK,
+                    max_w=None):
+        s = str(s)
+        if max_w and self.text_w(s, size, bold) > max_w:
+            while s and self.text_w(s + "~", size, bold) > max_w:
+                s = s[:-1]
+            s += "~"
+        self.text(cx - self.text_w(s, size, bold) / 2, y, s, size, bold,
+                  color)
+        return s
+
     def text(self, x, y, s, size=10, bold=False, color=INK):
         font = "F2" if bold else "F1"
         self.ops.append(
@@ -189,19 +232,19 @@ class Pdf:
     def table_header(self):
         self.ensure(26)
         h = 20
-        self.rect(MARGIN, self.y + 13, CONTENT_W, h, HEADER_BG)
+        self.rect(MARGIN, self.y + 9, CONTENT_W, h, HEADER_BG)
         x = MARGIN
         for label, width in COLUMNS:
             self.text(x + 8, self.y, label.upper(), 8.5, bold=True, color=WHITE)
             x += width
-        self.y -= h - 7
+        self.y -= h + 2
 
     def table_row(self, cells, alt=False, profile_url=""):
         if self.ensure(20):
             self.table_header()
         h = 17
         if alt:
-            self.rect(MARGIN, self.y + 12, CONTENT_W, h, ROW_ALT)
+            self.rect(MARGIN, self.y + 10, CONTENT_W, h, ROW_ALT)
         x = MARGIN
         for i, ((_, width), cell) in enumerate(zip(COLUMNS, cells)):
             max_chars = max(4, int((width - 14) / 5.0))
@@ -215,6 +258,65 @@ class Pdf:
             lx = MARGIN + COLUMNS[0][1] + COLUMNS[1][1]
             self.link(lx, self.y - 3, COLUMNS[2][1], profile_url, h=14)
         self.y -= h
+
+    def podium_card(self, title, subtitle, rows):
+        """Bracket/podium card: 2nd | 1st | 3rd steps for one pool.
+
+        rows are the pool's standings sorted by rank; only ranks 1-3 are
+        shown. Each step is clickable through to the public profile.
+        """
+        card_h = 186
+        self.ensure(card_h + 10)
+        top = self.y + 2
+        self.rect(MARGIN, top, CONTENT_W, card_h, CARD_BG)
+        self.stroke_rect(MARGIN, top, CONTENT_W, card_h, RULE_GREY)
+        self.rect(MARGIN, top, 4, card_h, GOLD)
+        self.text(MARGIN + 14, top - 20, title, 11.5, bold=True, color=NAVY)
+        self.text(MARGIN + 14, top - 34, subtitle, 8, color=MUTED)
+        by_rank = {int(r["rank"]): r for r in rows}
+        # Podium order left->right: 2nd, 1st, 3rd; 1st step tallest.
+        steps = [(2, 54), (1, 78), (3, 40)]
+        gap = 14
+        step_w = (CONTENT_W - 28 - 2 * gap) / 3
+        base = top - card_h + 44  # shared podium floor; names sit below
+        centers = [MARGIN + 14 + i * (step_w + gap) + step_w / 2
+                   for i in range(3)]
+        # Bracket rail under the title, dropping to each medal.
+        self.segment(centers[0], top - 44, centers[2], top - 44,
+                     color=RULE_GREY, weight=0.7)
+        self.segment(MARGIN + 14, base - 4, MARGIN + CONTENT_W - 14,
+                     base - 4, color=RULE_GREY, weight=1.0)
+        for i, (rank, step_h) in enumerate(steps):
+            r = by_rank.get(rank)
+            x = MARGIN + 14 + i * (step_w + gap)
+            cx = centers[i]
+            fill, medal_ink = MEDALS[rank]
+            step_top = base + step_h
+            self.segment(cx, top - 44, cx, step_top + 25,
+                         color=RULE_GREY, weight=0.7)
+            self.rect(x, step_top, step_w, step_h, fill)
+            self.text_center(cx, step_top - 22, str(rank), 17, bold=True,
+                             color=medal_ink)
+            self.text_center(cx, step_top - 34, MEDAL_LABELS[rank], 7.5,
+                             bold=True, color=medal_ink)
+            if r is None:
+                self.text_center(cx, step_top + 16, "Not listed", 9,
+                                 color=MUTED)
+                continue
+            # Medal disc above the step, then name + profile link.
+            self.circle(cx, step_top + 15, 10, fill)
+            self.text_center(cx, step_top + 11.5, str(rank), 10, bold=True,
+                             color=medal_ink)
+            self.text_center(cx, base - 16, r["contestant"], 10.5,
+                             bold=True, color=INK, max_w=step_w + gap)
+            profile = r.get("profile_url") or ""
+            if profile:
+                self.text_center(cx, base - 28,
+                                 profile.replace("https://", ""), 7,
+                                 color=LINK_BLUE, max_w=step_w + gap)
+                self.link(x, base - 32, step_w, profile,
+                          h=step_h + 58)
+        self.y = top - card_h - 14
 
     def render(self):
         objects = []
@@ -299,12 +401,26 @@ def add_competition(pdf, comp_id, comp_pools, comp_by_id, date_str,
     if url:
         pdf.link(MARGIN, pdf.y - 13, 360, url)
         pdf.line(url, 8.5, color=LINK_BLUE)
+    # Neutral group labels, shared by podium cards and tables below.
     group_no = defaultdict(int)
-    for (cid, rnd, pool), checked, rows in comp_pools:
-        group_no[rnd] += 1
+    labeled = []
+    for item in comp_pools:
+        group_no[item[0][1]] += 1
+        labeled.append((f"{item[0][1]} - Group {group_no[item[0][1]]}",
+                        item))
+    pdf.line("Pool leaders", 15, bold=True, space_before=16, color=NAVY)
+    pdf.line("1st, 2nd, and 3rd in each pool - full standings follow. "
+             "Steps link to public profiles.", 8.5, color=MUTED)
+    for label, ((cid, rnd, pool), checked, rows) in labeled:
+        pdf.podium_card(
+            label,
+            f"Checked {checked:%Y-%m-%d %H:%M} ET  -  "
+            f"{len(rows)} contestant(s) listed",
+            rows)
+    pdf.line("Full standings", 15, bold=True, space_before=10, color=NAVY)
+    for label, ((cid, rnd, pool), checked, rows) in labeled:
         pdf.ensure(80)
-        pdf.line(f"{rnd} - Group {group_no[rnd]}", 13, bold=True,
-                 space_before=14, color=NAVY)
+        pdf.line(label, 13, bold=True, space_before=14, color=NAVY)
         pdf.line(f"Checked {checked:%Y-%m-%d %H:%M} ET  -  "
                  f"{len(rows)} contestant(s) listed", 8.5, color=MUTED)
         cut = cutoff_rank(rows)
@@ -337,7 +453,9 @@ def build_bundled(date_str, competitions, pools):
     pdf.line("Public standings snapshot: every listed contestant in each",
              10.5, space_before=6)
     pdf.line("confirmed pool, including ranks outside the top 10.", 10.5)
-    pdf.line("Rank, contestant, and profile link only.", 10.5)
+    pdf.line("Each competition opens with pool-leader podiums (1st/2nd/3rd),",
+             10.5)
+    pdf.line("then full standings: rank, contestant, profile link.", 10.5)
     pdf.line("Vote totals and gaps are not published in this release.",
              10.5, color=MUTED)
     pdf.line(f"{len(by_comp)} competition(s)  -  {npools} pool(s)  -  "
