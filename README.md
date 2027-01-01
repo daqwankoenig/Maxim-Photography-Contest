@@ -30,7 +30,7 @@ Every factual claim carries, where feasible, a **value, source, date/time checke
 - [How it works](docs/how-it-works.md) — competitions, rounds, voting, paid votes, parallel pools, gaps, prizes, dates
 - [Legitimacy assessment](docs/legitimacy.md) — evidence for and against, dated verdict
 - [Legal & ethics](docs/legal-and-ethics.md) — contest law, disclosure, photo rights, ethics framework, options for entrants (not legal advice)
-- [Paradise in Frame](docs/paradise-in-frame.md) — prize, judges summary, leaderboard snapshots, vote-gap map
+- [Paradise in Frame](docs/paradise-in-frame.md) — prize, judges summary, tracked pools, unknowns
 - [Flash](docs/flash.md) — prize, dates, tracked pools, unknowns
 - [Contrast](docs/contrast.md) — prize, dates, tracked pools, unknowns
 - [Passport](docs/passport.md) — prize, status, unknowns (no confirmed standings yet)
@@ -43,7 +43,7 @@ Every factual claim carries, where feasible, a **value, source, date/time checke
 - [Community reports](docs/community-reports.md) — entrant/voter allegations and counter-reports, labeled as such
 - [Historical results](docs/history.md) — machine-readable archive in `data/`: snapshots, round results, final placements, winners
 - [Unknowns & open questions](docs/unknowns-and-questions.md)
-- [Research tools](research/research-snippet.md) — read-only vote-gap extraction snippet and safety notes
+- [Research tools](research/research-snippet.md) — read-only payload research snippet and safety notes
 - [Contributing](CONTRIBUTING.md)
 
 ## Daily standings PDF
@@ -74,7 +74,7 @@ included in the PDFs.
 
 ## Disclaimer
 
-This is **independent research, not affiliated with, endorsed by, or sponsored by Maxim, Maxim Next, or IVY Swimwear**. Contest details change; judges are listed by Maxim as "subject to change." Follower counts and standings are dated snapshots. Nothing here is legal or financial advice. Corrections with sources are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
+This is **independent research, not affiliated with, endorsed by, or sponsored by Maxim, Maxim Next, or IVY Swimwear**. Contest details change; judges are listed by Maxim as "subject to change." Standings are dated snapshots. Nothing here is legal or financial advice. Corrections with sources are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
