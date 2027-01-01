@@ -1,0 +1,32 @@
+name: Leaderboard snapshot
+description: Record a dated rank snapshot for a pool/round
+title: "[Snapshot] "
+labels: ["snapshot"]
+body:
+  - type: input
+    id: competition
+    attributes:
+      label: Competition and round/pool
+      placeholder: "Paradise in Frame — Entry Round Finals (igzakt group)"
+    validations:
+      required: true
+  - type: input
+    id: checked
+    attributes:
+      label: Date/time checked (with timezone)
+      placeholder: "2027-01-02 3:00 PM America/New_York"
+    validations:
+      required: true
+  - type: textarea
+    id: ranks
+    attributes:
+      label: Ranks observed
+      description: Rank, display name, and vote gap if known (state how the gap was obtained). Do not share cookies, tokens, or HAR files.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source (public URL)
+    validations:
+      required: true

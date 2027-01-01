@@ -1,0 +1,44 @@
+name: Winner announcement
+description: A round winner or grand-prize winner was announced
+title: "[Winner] "
+labels: ["winner"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Round wins are recorded separately from championships. A grand-prize
+        winner is recorded only from an official Maxim source naming them.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Grand-prize / championship winner
+        - Round winner
+        - Adjacent category (e.g. Cover Girl)
+    validations:
+      required: true
+  - type: input
+    id: competition
+    attributes:
+      label: Competition
+    validations:
+      required: true
+  - type: input
+    id: winner
+    attributes:
+      label: Winner display name (as announced)
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source (URL)
+    validations:
+      required: true
+  - type: input
+    id: checked
+    attributes:
+      label: Date/time checked (with timezone)
+    validations:
+      required: true
