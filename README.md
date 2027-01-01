@@ -29,6 +29,7 @@ Every factual claim carries, where feasible, a **value, source, date/time checke
 
 - [How it works](docs/how-it-works.md) — competitions, rounds, voting, paid votes, parallel pools, gaps, prizes, dates
 - [Legitimacy assessment](docs/legitimacy.md) — evidence for and against, dated verdict
+- [Legal & ethics](docs/legal-and-ethics.md) — contest law, disclosure, photo rights, ethics framework, options for entrants (not legal advice)
 - [Paradise in Frame](docs/paradise-in-frame.md) — prize, judges summary, leaderboard snapshots, vote-gap map
 - [Judges & brands](docs/judges-and-brands.md) — verified judges, Maxim, Maxim Next, IVY Swimwear
 - [Competitors](docs/competitors.md) — public leaderboard names and graded social accounts
