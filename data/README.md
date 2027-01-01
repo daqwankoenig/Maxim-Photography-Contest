@@ -14,6 +14,10 @@ when a competition ends we can answer: **where did everyone land?**
 | `final_results.csv` | End-of-competition placement for every contestant, once known |
 | `winners.csv` | Grand-prize winners and prize-fulfillment evidence (or "none announced" checks) |
 
+JSON exports of every CSV live in `json/` (regenerate with
+`python3 scripts/export_json.py` after any CSV change; see the
+[data dictionary](../docs/data-dictionary.md) for columns and types).
+
 ## Lifecycle
 
 1. **While running:** add rows to `snapshots.csv` for each dated check. Never
