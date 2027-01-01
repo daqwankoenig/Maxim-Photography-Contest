@@ -16,15 +16,45 @@ Panels as listed on official competition pages ("Judges subject to change"), che
 
 | Judge | Instagram | TikTok | Threads | Facebook | LinkedIn | X/Twitter | Snapchat | Website |
 |---|---|---|---|---|---|---|---|---|
-| Linda Chiou | [@xolindaa](https://www.instagram.com/xolindaa) | [@xolindaa](https://www.tiktok.com/@xolindaa) | Unknown | Unknown | Unknown | Unknown | Unknown | [ivyswimwear.com](https://ivyswimwear.com) |
-| Josh Ryan | [@joshryanphotos](https://www.instagram.com/joshryanphotos/) | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | [joshryanphoto.com](https://www.joshryanphoto.com) |
-| Karin Agstam | [@karin.agstam](https://www.instagram.com/karin.agstam/) | Unknown | Unknown | Unknown | [Agstam Studios (company)](https://www.linkedin.com/company/agstam-studios) | Unknown | Unknown | [agstamstudios.com](https://www.agstamstudios.com) |
-| Elizabeth Nguyen | [@elizabethnguyen_official](https://www.instagram.com/elizabethnguyen_official/) | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown |
-| Lexi Thea | [@lexi_thea_](https://www.instagram.com/lexi_thea_/) | [@lexikaleiia](https://www.tiktok.com/@lexikaleiia) | [@lexikaleiia](https://www.threads.net/@lexikaleiia) | Unknown | Unknown | Unknown | Unknown | [linktr.ee/LexiKaleiia](https://linktr.ee/LexiKaleiia) |
-| Erick Robinson | [@imerickrobinson](https://www.instagram.com/imerickrobinson) | [@imerickrobinson](https://www.tiktok.com/@imerickrobinson) | [@imerickrobinson](https://www.threads.com/@imerickrobinson) | Unknown | Unknown | Unknown | Unknown | [erickrobinsonphotography.com](https://www.erickrobinsonphotography.com) |
-| Paul O'Dea | Unknown* | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown |
+| [Linda Chiou](#linda-chiou) | [@xolindaa](https://www.instagram.com/xolindaa) | [@xolindaa](https://www.tiktok.com/@xolindaa) | Unknown | Unknown | Unknown | Unknown | Unknown | [ivyswimwear.com](https://ivyswimwear.com) |
+| [Josh Ryan](#josh-ryan) | [@joshryanphotos](https://www.instagram.com/joshryanphotos/) | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | [joshryanphoto.com](https://www.joshryanphoto.com) |
+| [Karin Agstam](#karin-agstam) | [@karin.agstam](https://www.instagram.com/karin.agstam/) | Unknown | Unknown | Unknown | [Agstam Studios (company)](https://www.linkedin.com/company/agstam-studios) | Unknown | Unknown | [agstamstudios.com](https://www.agstamstudios.com) |
+| [Elizabeth Nguyen](#elizabeth-nguyen) | [@elizabethnguyen_official](https://www.instagram.com/elizabethnguyen_official/) | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown |
+| [Lexi Thea](#lexi-thea) | [@lexi_thea_](https://www.instagram.com/lexi_thea_/) | [@lexikaleiia](https://www.tiktok.com/@lexikaleiia) | [@lexikaleiia](https://www.threads.net/@lexikaleiia) | Unknown | Unknown | Unknown | Unknown | [linktr.ee/LexiKaleiia](https://linktr.ee/LexiKaleiia) |
+| [Erick Robinson](#erick-robinson) | [@imerickrobinson](https://www.instagram.com/imerickrobinson) | [@imerickrobinson](https://www.tiktok.com/@imerickrobinson) | [@imerickrobinson](https://www.threads.com/@imerickrobinson) | Unknown | Unknown | Unknown | Unknown | [erickrobinsonphotography.com](https://www.erickrobinsonphotography.com) |
+| [Paul O'Dea](#paul-odea) | Unknown* | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown |
 
 \* Official competition pages carry an "Instagram Profile" link on Paul O'Dea's judge card, but the handle could not be extracted/confirmed in checks through January 1, 2027, so it is listed Unknown rather than guessed.
+
+## Judge sections
+
+### Linda Chiou
+
+Paradise in Frame. Instagram [@xolindaa](https://www.instagram.com/xolindaa) · TikTok [@xolindaa](https://www.tiktok.com/@xolindaa) · Website [ivyswimwear.com](https://ivyswimwear.com). Other platforms Unknown.
+
+### Josh Ryan
+
+Paradise in Frame, Flash, Contrast, Passport, Focus. Instagram [@joshryanphotos](https://www.instagram.com/joshryanphotos/) · Website [joshryanphoto.com](https://www.joshryanphoto.com). Other platforms Unknown.
+
+### Karin Agstam
+
+Paradise in Frame, Flash, Contrast, Passport, Focus. Instagram [@karin.agstam](https://www.instagram.com/karin.agstam/) · LinkedIn [Agstam Studios (company)](https://www.linkedin.com/company/agstam-studios) · Website [agstamstudios.com](https://www.agstamstudios.com). Other platforms Unknown.
+
+### Elizabeth Nguyen
+
+Paradise in Frame. Instagram [@elizabethnguyen_official](https://www.instagram.com/elizabethnguyen_official/). Other platforms Unknown.
+
+### Lexi Thea
+
+Paradise in Frame (as Lexi Kaleiia). Instagram [@lexi_thea_](https://www.instagram.com/lexi_thea_/) · TikTok [@lexikaleiia](https://www.tiktok.com/@lexikaleiia) · Threads [@lexikaleiia](https://www.threads.net/@lexikaleiia) · [linktr.ee/LexiKaleiia](https://linktr.ee/LexiKaleiia). Other platforms Unknown.
+
+### Erick Robinson
+
+Flash, Contrast, Passport, Focus. Instagram [@imerickrobinson](https://www.instagram.com/imerickrobinson) · TikTok [@imerickrobinson](https://www.tiktok.com/@imerickrobinson) · Threads [@imerickrobinson](https://www.threads.com/@imerickrobinson) · Website [erickrobinsonphotography.com](https://www.erickrobinsonphotography.com). Other platforms Unknown.
+
+### Paul O'Dea
+
+Flash, Contrast, Passport, Focus. All social/website links Unknown (official Instagram link exists on judge cards; handle unconfirmed).
 
 ## Evidence notes
 
