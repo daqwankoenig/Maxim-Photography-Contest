@@ -72,6 +72,55 @@ Add to `.cursor/mcp.json` in your project (or Cursor Settings → MCP):
 }
 ```
 
+### VS Code (GitHub Copilot)
+
+Create `.vscode/mcp.json` in your workspace (or run **MCP: Add Server**
+from the Command Palette and choose a workspace server). Note VS Code uses
+`servers`, not `mcpServers`:
+
+```json
+{
+  "servers": {
+    "maxim-photography-contest": {
+      "type": "stdio",
+      "command": "python3",
+      "args": ["/absolute/path/to/Maxim-Photography-Contest/mcp/server.py"]
+    }
+  }
+}
+```
+
+If your workspace **is** the repo clone, a relative path works too:
+`"args": ["${workspaceFolder}/mcp/server.py"]`. Then open Copilot Chat in
+**Agent** mode — the seven tools appear in the tools picker; enable them
+and ask away.
+
+### Microsoft Copilot Studio
+
+**Honest limitation: this does not work yet.** Copilot Studio connects to
+MCP servers over a **remote HTTPS endpoint** (streamable HTTP/SSE) — it
+cannot launch a local stdio process like Claude Desktop, Cursor, or
+VS Code. This repo currently ships only the local stdio server, and no
+hosted endpoint is running, so there is nothing for Copilot Studio to
+connect to today.
+
+Once a hosted endpoint exists (for example, this same tool set deployed
+behind an HTTPS MCP endpoint), the Copilot Studio steps will be roughly:
+
+1. In Copilot Studio, open your agent → **Tools** → **Add a tool**.
+2. Choose **Model Context Protocol** and enter the server name and the
+   hosted endpoint URL.
+3. Pick the authentication the endpoint requires (none for public
+   read-only data, if the host allows it).
+4. Save, then test in the agent's test pane ("Who leads Paradise in
+   Frame group-1?") and publish.
+
+Until then, Copilot Studio users can use the
+[dashboard](https://daqwankoenig.github.io/Maxim-Photography-Contest/),
+the CSV/JSON data in `data/`, or a local MCP client above. Hosting an
+endpoint is a possible future addition — it would serve exactly the same
+public, read-only data.
+
 ### Any other MCP client
 
 The server speaks MCP over stdio (JSON-RPC 2.0): run
