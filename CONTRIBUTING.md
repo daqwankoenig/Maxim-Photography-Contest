@@ -2,6 +2,29 @@
 
 Corrections and additions are welcome, under the same evidence standards this repo uses.
 
+## How collaboration works
+
+This repo welcomes collaboration, with review as the safety net:
+
+1. **Fork** the repository and make your change on a branch in your fork.
+2. Open a **pull request** against `main`. Direct pushes to `main` are not
+   accepted — `main` is protected and every change needs code-owner review
+   (see [.github/CODEOWNERS](.github/CODEOWNERS)).
+3. Keep each pull request to **one topic** (one correction, one snapshot,
+   one doc) so it can be reviewed and, if needed, reverted cleanly.
+4. Fill in the pull request template: what changed, sources, date/time
+   checked (with timezone), and confidence grades.
+5. Expect review questions about sources and privacy. A change may be
+   edited, split, or declined if it does not meet the standards below —
+   that is about evidence, not about you.
+6. For questions, corrections you are unsure about, or research leads, use
+   **Discussions** or an issue instead of a pull request. For anything
+   security- or safety-sensitive, follow [SECURITY.md](SECURITY.md) and
+   report privately — never in a public issue.
+
+Maintainer automation (daily standings, syncs) follows the same rule:
+branch → pull request → checks/review → merge → verify on `main`.
+
 ## Evidence standards
 
 - Every factual claim needs a **source** (URL or screenshot description), the **date/time checked** (with timezone), and a **confidence grade** (see README).
