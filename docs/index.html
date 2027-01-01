@@ -74,7 +74,7 @@ function render(){
       c.pools.forEach(p=>{
         const card=document.createElement('section'); card.className='podium';
         const t=document.createElement('h3'); t.textContent='Pool leaders — '+p.label+' ('+p.count+' listed)'; card.appendChild(t);
-        [2,1,3].forEach(rank=>{
+        [1,2,3].forEach(rank=>{
           const row=p.standings.find(r=>r.rank===rank); if(!row) return;
           const d=document.createElement('div'); d.className='step';
           const m=document.createElement('span'); m.className='medal m'+rank; m.textContent=rank;

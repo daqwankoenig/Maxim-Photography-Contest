@@ -260,7 +260,7 @@ class Pdf:
         self.y -= h
 
     def podium_card(self, title, subtitle, rows):
-        """Bracket/podium card: 2nd | 1st | 3rd steps for one pool.
+        """Bracket/podium card: 1st | 2nd | 3rd steps for one pool.
 
         rows are the pool's standings sorted by rank; only ranks 1-3 are
         shown. Each step is clickable through to the public profile.
@@ -274,8 +274,8 @@ class Pdf:
         self.text(MARGIN + 14, top - 20, title, 11.5, bold=True, color=NAVY)
         self.text(MARGIN + 14, top - 34, subtitle, 8, color=MUTED)
         by_rank = {int(r["rank"]): r for r in rows}
-        # Podium order left->right: 2nd, 1st, 3rd; 1st step tallest.
-        steps = [(2, 54), (1, 78), (3, 40)]
+        # Podium order left->right: 1st, 2nd, 3rd; 1st step tallest.
+        steps = [(1, 78), (2, 54), (3, 40)]
         gap = 14
         step_w = (CONTENT_W - 28 - 2 * gap) / 3
         base = top - card_h + 44  # shared podium floor; names sit below
