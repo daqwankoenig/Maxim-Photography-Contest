@@ -14,11 +14,11 @@ $20,000 professional/freelance contract, IVY Swimwear photoshoot experience, swi
 
 | Judge | Role | Confirmed links |
 |---|---|---|
-| **[Linda Chiou](judges.md#linda-chiou)** | Founder & CEO, IVY Swimwear | [Instagram @xolindaa](https://www.instagram.com/xolindaa) · [TikTok @xolindaa](https://www.tiktok.com/@xolindaa) · [ivyswimwear.com](https://ivyswimwear.com) |
-| **[Josh Ryan](judges.md#josh-ryan)** | Fashion/editorial photographer | [Instagram @joshryanphotos](https://www.instagram.com/joshryanphotos/) · [joshryanphoto.com](https://www.joshryanphoto.com) |
-| **[Karin Agstam](judges.md#karin-agstam)** | Maxim Cover Stylist / Fashion Director, Emmy-nominated producer | [Instagram @karin.agstam](https://www.instagram.com/karin.agstam/) · [LinkedIn (Agstam Studios)](https://www.linkedin.com/company/agstam-studios) · [agstamstudios.com](https://www.agstamstudios.com) |
-| **[Elizabeth Nguyen](judges.md#elizabeth-nguyen)** | 2019 Maxim Cover Girl | [Instagram @elizabethnguyen_official](https://www.instagram.com/elizabethnguyen_official/) |
-| **[Lexi Thea](judges.md#lexi-thea)** (judging as Lexi Kaleiia) | 2023 Maxim Cover Girl | [Instagram @lexi_thea_](https://www.instagram.com/lexi_thea_/) · [TikTok @lexikaleiia](https://www.tiktok.com/@lexikaleiia) · [Threads @lexikaleiia](https://www.threads.net/@lexikaleiia) · [linktr.ee/LexiKaleiia](https://linktr.ee/LexiKaleiia) |
+| **[Linda Chiou](judges/linda-chiou.md)** | Founder & CEO, IVY Swimwear | [Instagram @xolindaa](https://www.instagram.com/xolindaa) · [TikTok @xolindaa](https://www.tiktok.com/@xolindaa) · [ivyswimwear.com](https://ivyswimwear.com) |
+| **[Josh Ryan](judges/josh-ryan.md)** | Fashion/editorial photographer | [Instagram @joshryanphotos](https://www.instagram.com/joshryanphotos/) · [joshryanphoto.com](https://www.joshryanphoto.com) |
+| **[Karin Agstam](judges/karin-agstam.md)** | Maxim Cover Stylist / Fashion Director, Emmy-nominated producer | [Instagram @karin.agstam](https://www.instagram.com/karin.agstam/) · [LinkedIn (Agstam Studios)](https://www.linkedin.com/company/agstam-studios) · [agstamstudios.com](https://www.agstamstudios.com) |
+| **[Elizabeth Nguyen](judges/elizabeth-nguyen.md)** | 2019 Maxim Cover Girl | [Instagram @elizabethnguyen_official](https://www.instagram.com/elizabethnguyen_official/) |
+| **[Lexi Thea](judges/lexi-thea.md)** (judging as Lexi Kaleiia) | 2023 Maxim Cover Girl | [Instagram @lexi_thea_](https://www.instagram.com/lexi_thea_/) · [TikTok @lexikaleiia](https://www.tiktok.com/@lexikaleiia) · [Threads @lexikaleiia](https://www.threads.net/@lexikaleiia) · [linktr.ee/LexiKaleiia](https://linktr.ee/LexiKaleiia) |
 
 Panels and confirmed links: [Judges](judges.md). Full verified detail: [Judges & brands](judges-and-brands.md).
 

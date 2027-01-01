@@ -42,7 +42,7 @@ One page per competition — prize, dates, tracked pools, and unknowns:
 - [How it works](docs/how-it-works.md) — competitions, rounds, voting, paid votes, parallel pools, gaps, prizes, dates
 - [Legitimacy assessment](docs/legitimacy.md) — evidence for and against, dated verdict
 - [Legal & ethics](docs/legal-and-ethics.md) — contest law, disclosure, photo rights, ethics framework, options for entrants (not legal advice)
-- [Judges](docs/judges.md) — panels by competition and confirmed social/website links
+- [Judges](docs/judges.md) — panels by competition, individual judge pages with confirmed social/website links
 - [Judges & brands](docs/judges-and-brands.md) — verified judges, Maxim, Maxim Next, IVY Swimwear
 - [Timeline](docs/timeline.md) — dated research log
 - [Community reports](docs/community-reports.md) — entrant/voter allegations and counter-reports, labeled as such

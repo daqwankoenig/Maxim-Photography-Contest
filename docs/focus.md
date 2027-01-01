@@ -16,10 +16,10 @@ Official panel listed Jan 1, 2027 ("Judges subject to change"), checked ~4:22 PM
 
 | Judge | Role | Confirmed links |
 |---|---|---|
-| **[Erick Robinson](judges.md#erick-robinson)** | Entertainment & Fashion Photographer | [Instagram @imerickrobinson](https://www.instagram.com/imerickrobinson) · [TikTok @imerickrobinson](https://www.tiktok.com/@imerickrobinson) · [Threads @imerickrobinson](https://www.threads.com/@imerickrobinson) · [erickrobinsonphotography.com](https://www.erickrobinsonphotography.com) |
-| **[Paul O'Dea](judges.md#paul-odea)** | Maxim Magazine Creative Director | Unknown |
-| **[Josh Ryan](judges.md#josh-ryan)** | Fashion & Editorial Photographer | [Instagram @joshryanphotos](https://www.instagram.com/joshryanphotos/) · [joshryanphoto.com](https://www.joshryanphoto.com) |
-| **[Karin Agstam](judges.md#karin-agstam)** | Maxim Cover Stylist, Emmy-nominated Producer | [Instagram @karin.agstam](https://www.instagram.com/karin.agstam/) · [LinkedIn (Agstam Studios)](https://www.linkedin.com/company/agstam-studios) · [agstamstudios.com](https://www.agstamstudios.com) |
+| **[Erick Robinson](judges/erick-robinson.md)** | Entertainment & Fashion Photographer | [Instagram @imerickrobinson](https://www.instagram.com/imerickrobinson) · [TikTok @imerickrobinson](https://www.tiktok.com/@imerickrobinson) · [Threads @imerickrobinson](https://www.threads.com/@imerickrobinson) · [erickrobinsonphotography.com](https://www.erickrobinsonphotography.com) |
+| **[Paul O'Dea](judges/paul-odea.md)** | Maxim Magazine Creative Director | Unknown |
+| **[Josh Ryan](judges/josh-ryan.md)** | Fashion & Editorial Photographer | [Instagram @joshryanphotos](https://www.instagram.com/joshryanphotos/) · [joshryanphoto.com](https://www.joshryanphoto.com) |
+| **[Karin Agstam](judges/karin-agstam.md)** | Maxim Cover Stylist, Emmy-nominated Producer | [Instagram @karin.agstam](https://www.instagram.com/karin.agstam/) · [LinkedIn (Agstam Studios)](https://www.linkedin.com/company/agstam-studios) · [agstamstudios.com](https://www.agstamstudios.com) |
 
 Source: https://maxim-competitions.com/focus (official landing page, "The Judges" section). Confidence: High for panel membership as listed; rubric/scoring weights **Unknown**. See [Judges](judges.md) for panels and confirmed links, and [Judges & brands](judges-and-brands.md).
 
