@@ -1,0 +1,25 @@
+name: Research task
+description: Propose a question to investigate
+title: "[Research] "
+labels: ["research"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What do we not know, and why does it matter for understanding legitimacy or how the system works?
+    validations:
+      required: true
+  - type: textarea
+    id: approach
+    attributes:
+      label: Suggested public sources / approach
+      description: Public information only. No contacting competitors/judges, no private data, no bypassing logins.
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: Difficulty
+      options:
+        - Good first issue
+        - Moderate
+        - Hard / blocked on official source

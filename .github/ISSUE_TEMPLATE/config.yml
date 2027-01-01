@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Methodology and evidence standards
+    url: https://github.com/daqwankoenig/Maxim-Photography-Contest/blob/main/docs/methodology.md
+    about: Read before contributing — grades, privacy rules, append-only corrections.
+  - name: Unknowns and open questions
+    url: https://github.com/daqwankoenig/Maxim-Photography-Contest/blob/main/docs/unknowns-and-questions.md
+    about: Known gaps that need sourced evidence.
