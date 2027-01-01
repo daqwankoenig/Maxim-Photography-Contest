@@ -49,6 +49,17 @@ RANK_RE = re.compile(
     r'\\?"voteGapToAdjacentRank\\?":(\d+)')
 DATE_RE = {k: re.compile(k + r'\\?":\\?"([^"\\]+)') for k in
            ("registrationStart", "registrationEnd", "winnerAnnouncedDate")}
+# Full public leaderboard embedded per competition instance:
+# "round":{"title":"Top 15","name":"Paradise in Frame Top 15",...}
+# ..."noOfWinners":15,...,"roundInstanceCompetitors":[{... "profileUrlId2":..,
+# "profile":{"nickname":..},"placeholder":null|{...},"rank":N}, ...]
+ROUND_RE = re.compile(r'"round":\{"id":"[^"]+","title":"([^"]+)","name":"([^"]+)"')
+WINNERS_RE = re.compile(r'"noOfWinners":(\d+)')
+ENTRY_RE = re.compile(
+    r'"profileUrlId2":"([A-Za-z0-9]+)"\},"profile":\{"nickname":"([^"]*)"\},'
+    r'"placeholder":(null|\{[^}]*\}),"rank":(\d+)')
+COMPETITIONS = {"Paradise in Frame": "paradise-in-frame", "Flash": "flash",
+                "Contrast": "contrast", "Passport": "passport", "Focus": "focus"}
 
 
 def fetch(url, timeout, rsc=False):
@@ -58,6 +69,43 @@ def fetch(url, timeout, rsc=False):
     req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=timeout) as r:  # noqa: S310 public https only
         return r.status, r.read().decode("utf-8", "replace")
+
+
+def parse_leaderboards(text):
+    """All full public leaderboards in a profile payload.
+
+    Returns [{competition_id, competition, round, round_name, cutoff,
+    entries:[{rank, contestant, profile_id, profile_url, eliminated}]}].
+    Only public display name / profile id / rank are kept; internal
+    account identifiers in the payload are never parsed or saved.
+    """
+    boards = []
+    starts = [m.start() for m in re.finditer(r'"roundInstanceCompetitors":\[', text)]
+    for i, start in enumerate(starts):
+        end = starts[i + 1] if i + 1 < len(starts) else len(text)
+        segment = text[start:end]
+        entries = [{"rank": int(rank), "contestant": name.strip(),
+                    "profile_id": pid,
+                    "profile_url": f"https://photography.maxim.com/t/{pid}",
+                    "eliminated": '"eliminated":true' in ph}
+                   for pid, name, ph, rank in ENTRY_RE.findall(segment)]
+        if not entries:
+            continue
+        entries.sort(key=lambda e: e["rank"])
+        # Round object sits just before roundInstanceCompetitors.
+        before = text[max(0, start - 8000):start]
+        rounds = ROUND_RE.findall(before)
+        title, round_name = rounds[-1] if rounds else (None, None)
+        comp_name = next((c for c in COMPETITIONS
+                          if round_name and round_name.startswith(c)), None)
+        winners = WINNERS_RE.findall(before)
+        boards.append({
+            "competition_id": COMPETITIONS.get(comp_name),
+            "competition": comp_name, "round": title,
+            "round_name": round_name,
+            "cutoff": int(winners[-1]) if winners else None,
+            "entries": entries})
+    return boards
 
 
 def parse_profile(text):
@@ -132,9 +180,13 @@ def main():
                 print(f"page {url} -> {status} {snapshot['pages'][url]['title']!r}")
             else:
                 blocks, dates = parse_profile(text)
+                boards = parse_leaderboards(text)
                 snapshot["profiles"][name] = {"profile_id": tracked[name], "status": status,
-                                              "rank_blocks": blocks, "dates": dates}
-                print(f"{name}: {len(blocks)} rank block(s) {[(b['contestant_rank'], b['num_contestants_in_round'], b['vote_gap_to_adjacent_rank']) for b in blocks]}")
+                                              "rank_blocks": blocks, "dates": dates,
+                                              "leaderboards": boards}
+                print(f"{name}: {len(blocks)} rank block(s); leaderboards " +
+                      ", ".join(f"{b['competition']}/{b['round']}={len(b['entries'])}"
+                                for b in boards))
         except urllib.error.HTTPError as e:
             print(f"{name}: HTTP {e.code}", file=sys.stderr)
             (snapshot["pages"] if is_page else snapshot["profiles"])[name if not is_page else url] = \
