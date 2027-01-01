@@ -52,6 +52,7 @@ One page per competition — prize, dates, tracked pools, and unknowns:
 
 - [Participants & standings data](docs/participants.md) — how participants/snapshots data works, coverage, privacy rules
 - [Historical results](docs/history.md) — machine-readable archive in `data/`: snapshots, round results, final placements, winners
+- [Data dictionary](docs/data-dictionary.md) — columns, types, coverage, and JSON exports in `data/json/` (`python3 scripts/export_json.py`)
 - [Methodology](docs/methodology.md) — evidence standards and privacy rules
 - [Research tools](research/research-snippet.md) — read-only payload research snippet and safety notes
 
@@ -85,6 +86,19 @@ python3 scripts/generate_daily_standings_pdf.py --date 2027-01-01 --output-dir r
 
 Absolute vote totals are **not published** by Maxim, and vote gaps are not
 included in the PDFs.
+
+## Standings dashboard
+
+The same confirmed standings as a searchable web page — pool leaders plus
+full standings with contestant search and competition filter:
+[daqwankoenig.github.io/Maxim-Photography-Contest](https://daqwankoenig.github.io/Maxim-Photography-Contest/)
+(GitHub Pages, served from `docs/`). Machine-readable data:
+[`docs/standings.json`](docs/standings.json). Regenerate both after a new
+snapshot capture:
+
+```bash
+python3 scripts/build_dashboard.py
+```
 
 ## Disclaimer
 
