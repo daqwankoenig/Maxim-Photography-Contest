@@ -1,0 +1,120 @@
+{
+  "generated_at_et": "2027-01-01 16:48 EST",
+  "generator": "scripts/export_json.py",
+  "files": {
+    "competitions.json": {
+      "source": "competitions.csv",
+      "source_sha256": "b61ef89c8d067e4c8450ba9705a7ede1bdc776556bcac6b5132507e4d2e81cbd",
+      "rows": 5,
+      "columns": [
+        "competition_id",
+        "name",
+        "brand_partner",
+        "prize_advertised",
+        "status",
+        "registration_start",
+        "registration_end",
+        "expected_end",
+        "winner",
+        "winner_announced_date",
+        "source",
+        "checked_at_et",
+        "notes"
+      ]
+    },
+    "final_results.json": {
+      "source": "final_results.csv",
+      "source_sha256": "2f276a4fabd23a2eb0a8c7e11b570ae84cc03822affd482c96e9791e8532fd60",
+      "rows": 0,
+      "columns": [
+        "competition_id",
+        "contestant",
+        "profile_id",
+        "profile_url",
+        "final_placement",
+        "furthest_round",
+        "eliminated_round",
+        "prize_won",
+        "source",
+        "checked_at_et",
+        "confidence",
+        "notes",
+        "supersedes"
+      ]
+    },
+    "participants.json": {
+      "source": "participants.csv",
+      "source_sha256": "c26f79dffce90bc9abfac0bb2c3bb0b6c86118ebc005e76a1a1a1b45d034f5cf",
+      "rows": 293,
+      "columns": [
+        "contestant",
+        "profile_id",
+        "profile_url",
+        "competitions",
+        "first_seen",
+        "last_seen",
+        "notes"
+      ]
+    },
+    "round_results.json": {
+      "source": "round_results.csv",
+      "source_sha256": "cb4c1a3d96ce4bbd37ef1e287c66c43ed39fa9d55fc7073472e3619dc98b7e7a",
+      "rows": 0,
+      "columns": [
+        "competition_id",
+        "round",
+        "pool",
+        "contestant",
+        "final_rank",
+        "advanced_to",
+        "eliminated",
+        "round_ended_et",
+        "source",
+        "checked_at_et",
+        "confidence",
+        "notes",
+        "supersedes"
+      ]
+    },
+    "snapshots.json": {
+      "source": "snapshots.csv",
+      "source_sha256": "1089662cb0a1f777c1c5b80f1af580904bc72e1c666f62bc30f44c4ff860e494",
+      "rows": 342,
+      "columns": [
+        "snapshot_id",
+        "checked_at_et",
+        "competition_id",
+        "round",
+        "pool",
+        "rank",
+        "contestant",
+        "profile_id",
+        "profile_url",
+        "cutoff",
+        "source",
+        "confidence",
+        "notes",
+        "supersedes"
+      ]
+    },
+    "winners.json": {
+      "source": "winners.csv",
+      "source_sha256": "0c468acb309b56300c1227bbc03c6bb2f1745b56ff5b5fc140462887425639fc",
+      "rows": 3,
+      "columns": [
+        "competition_id",
+        "winner",
+        "profile_id",
+        "profile_url",
+        "announced_date",
+        "prize",
+        "prize_fulfilled",
+        "fulfillment_evidence",
+        "source",
+        "checked_at_et",
+        "confidence",
+        "notes"
+      ]
+    }
+  }
+}

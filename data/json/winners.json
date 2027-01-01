@@ -1,0 +1,44 @@
+[
+  {
+    "competition_id": "paradise-in-frame",
+    "winner": null,
+    "profile_id": null,
+    "profile_url": null,
+    "announced_date": null,
+    "prize": null,
+    "prize_fulfilled": "Unknown",
+    "fulfillment_evidence": null,
+    "source": null,
+    "checked_at_et": "2027-01-01",
+    "confidence": "Confirmed",
+    "notes": "No grand-prize winner announced as of this check"
+  },
+  {
+    "competition_id": "contrast",
+    "winner": null,
+    "profile_id": null,
+    "profile_url": null,
+    "announced_date": null,
+    "prize": null,
+    "prize_fulfilled": "Unknown",
+    "fulfillment_evidence": null,
+    "source": null,
+    "checked_at_et": "2026-12-30",
+    "confidence": "Confirmed",
+    "notes": "No grand-prize winner announced as of this check"
+  },
+  {
+    "competition_id": "flash",
+    "winner": null,
+    "profile_id": null,
+    "profile_url": null,
+    "announced_date": null,
+    "prize": null,
+    "prize_fulfilled": "Unknown",
+    "fulfillment_evidence": null,
+    "source": null,
+    "checked_at_et": "2026-12-30",
+    "confidence": "Confirmed",
+    "notes": "No grand-prize winner announced as of this check"
+  }
+]
