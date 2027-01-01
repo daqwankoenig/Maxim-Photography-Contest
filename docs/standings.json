@@ -2,7 +2,7 @@
   "checked_at_et": "2027-01-01 15:47",
   "timezone": "America/New_York",
   "source": "Public Maxim profiles/leaderboards, recorded in data/snapshots.csv",
-  "note": "Full listed standings including places outside the top 10. Vote totals and vote gaps are not included; Maxim does not publish absolute vote totals. Other parallel pools beyond tracked entry profiles may exist and are not included. Passport and Focus omitted — no confirmed standings yet.",
+  "note": "Full listed standings including places outside the top 10. Vote totals and vote gaps are not included; Maxim does not publish absolute vote totals. Other parallel pools beyond tracked entry profiles may exist and are not included. Passport, Focus, and Grit omitted — no confirmed standings yet.",
   "repo_url": "https://github.com/daqwankoenig/Maxim-Photography-Contest",
   "releases_url": "https://github.com/daqwankoenig/Maxim-Photography-Contest/releases",
   "competitions": [

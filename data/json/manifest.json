@@ -1,11 +1,11 @@
 {
-  "generated_at_et": "2027-01-01 16:48 EST",
+  "generated_at_et": "2027-01-01 17:07 EST",
   "generator": "scripts/export_json.py",
   "files": {
     "competitions.json": {
       "source": "competitions.csv",
-      "source_sha256": "b61ef89c8d067e4c8450ba9705a7ede1bdc776556bcac6b5132507e4d2e81cbd",
-      "rows": 5,
+      "source_sha256": "c33e3ae1623776448ec79e25ba02aa888a9640468f570c5ca4d3ed36b4a9abbd",
+      "rows": 6,
       "columns": [
         "competition_id",
         "name",

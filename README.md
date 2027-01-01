@@ -2,11 +2,11 @@
 
 Independent, evidence-graded research documenting how Maxim's photography competitions work — and, over time, whether they deliver what they advertise.
 
-**Status as of January 1, 2027:** Paradise in Frame, Contrast, Flash, Maxim Passport, and Focus were all still running, with no Maxim photography grand-prize winner found yet. This repository tracks the system as results come in.
+**Status as of January 1, 2027:** Paradise in Frame, Contrast, Flash, Maxim Passport, Focus, and Grit were all still running, with no Maxim photography grand-prize winner found yet. This repository tracks the system as results come in.
 
 ## Purpose
 
-Maxim's photography competitions (Paradise in Frame, Flash, Contrast, Passport, Focus) are new, vote-driven, and thinly documented in public. Entrants reasonably ask: Is this real? How does advancement actually work? Who are the judges? Has anyone won? What happens to my photos?
+Maxim's photography competitions (Paradise in Frame, Flash, Contrast, Passport, Focus, Grit) are new, vote-driven, and thinly documented in public. Entrants reasonably ask: Is this real? How does advancement actually work? Who are the judges? Has anyone won? What happens to my photos?
 
 This repo collects **confirmed information** — dated, sourced, and graded by confidence — so anyone can check the platform against its own claims over time. It is maintained by an entrant (competing as **igzakt** in Paradise in Frame) with research assistance, from public sources only.
 
@@ -36,6 +36,7 @@ One page per competition — prize, dates, tracked pools, and unknowns:
 - [Contrast — competition page](docs/contrast.md) — prize, dates, tracked pools, unknowns
 - [Passport — competition page](docs/passport.md) — prize, status, unknowns (no confirmed standings yet)
 - [Focus — competition page](docs/focus.md) — prize, status, unknowns (no confirmed standings yet)
+- [Grit — competition page](docs/grit.md) — athlete competition; prize, status, unknowns (no confirmed standings yet)
 
 ### Research
 
@@ -71,7 +72,7 @@ the competition they want:
 - `standings-YYYY-MM-DD-paradise-in-frame.pdf`
 - `standings-YYYY-MM-DD-flash.pdf`
 - `standings-YYYY-MM-DD-contrast.pdf`
-- (Passport/Focus files appear once confirmed standings exist)
+- (Passport/Focus/Grit files appear once confirmed standings exist)
 
 Each competition opens with a "Pool leaders" podium infographic showing
 1st, 2nd, and 3rd in every pool, followed by full listed standings for

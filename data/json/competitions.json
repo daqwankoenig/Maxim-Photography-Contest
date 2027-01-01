@@ -73,5 +73,20 @@
     "source": "https://maxim-competitions.com/focus",
     "checked_at_et": "2027-01-01",
     "notes": "Newly found 2027-01-01; not listed on photography overview and absent from payload; registration open status and all dates Unknown; no winner announced"
+  },
+  {
+    "competition_id": "grit",
+    "name": "Grit",
+    "brand_partner": "Unknown",
+    "prize_advertised": "$25,000 freelance contract + Miami interview/photoshoot + Maxim feature + Jamaica escape for winner + 3 (as advertised Jan 1 2027)",
+    "status": "running",
+    "registration_start": "Unknown",
+    "registration_end": "Unknown",
+    "expected_end": "Unknown",
+    "winner": null,
+    "winner_announced_date": "Unknown",
+    "source": "https://maxim-competitions.com/grit",
+    "checked_at_et": "2027-01-01",
+    "notes": "Athlete competition found 2027-01-01; official page publishes no dates and absent from payload; all dates Unknown; no winner announced"
   }
 ]

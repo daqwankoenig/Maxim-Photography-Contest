@@ -56,7 +56,7 @@ def load(root):
             } for r in members],
         })
     # Stable competition order: Paradise, Flash, Contrast, then any others.
-    order = ["paradise-in-frame", "flash", "contrast", "passport", "focus"]
+    order = ["paradise-in-frame", "flash", "contrast", "passport", "focus", "grit"]
     ordered = [competitions[c] for c in order if c in competitions]
     ordered += [v for k, v in competitions.items() if k not in order]
     return {
@@ -67,7 +67,7 @@ def load(root):
                 "Vote totals and vote gaps are not included; Maxim does not "
                 "publish absolute vote totals. Other parallel pools beyond "
                 "tracked entry profiles may exist and are not included. "
-                "Passport and Focus omitted — no confirmed standings yet.",
+                "Passport, Focus, and Grit omitted — no confirmed standings yet.",
         "repo_url": REPO_URL,
         "releases_url": RELEASES_URL,
         "competitions": ordered,
