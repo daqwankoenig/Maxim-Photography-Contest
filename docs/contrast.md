@@ -12,7 +12,14 @@ Running as of Jan 1, 2027; no grand-prize winner announced. Registration Oct 23,
 
 ## Judges
 
-Panel **Unknown** in this repo's research as of Jan 1, 2027. Judges are listed by Maxim as subject to change. See [Judges & brands](judges-and-brands.md).
+Official panel listed Jan 1, 2027 ("Judges subject to change"), checked ~4:22 PM ET:
+
+- **Erick Robinson** — Entertainment & Fashion Photographer
+- **Paul O'Dea** — Maxim Magazine Creative Director
+- **Josh Ryan** — Fashion & Editorial Photographer
+- **Karin Agstam** — Maxim Cover Stylist, Emmy-nominated Producer
+
+Source: https://maxim-competitions.com/contrast (official landing page, "The Judges" section). Confidence: High for panel membership as listed; rubric/scoring weights **Unknown**. See [Judges & brands](judges-and-brands.md).
 
 ## Tracked pools
 
@@ -33,4 +40,4 @@ Public voting decides rounds before the Championship Interview; free daily votes
 
 ## Unknowns
 
-Judges panel and rubric, exact prize conditions, photo-rights/license scope in official rules text, total entrants, pool merging, and whether AI-generated entries are restricted. Tracked in [Unknowns & open questions](unknowns-and-questions.md).
+Judging rubric, exact prize conditions, photo-rights/license scope in official rules text, total entrants, pool merging, and whether AI-generated entries are restricted. Tracked in [Unknowns & open questions](unknowns-and-questions.md).
