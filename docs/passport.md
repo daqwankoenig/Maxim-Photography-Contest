@@ -34,3 +34,7 @@ Whether Passport uses the same public-voting/paid-vote model and eligibility as 
 ## Unknowns
 
 All dates, judging rubric, exact prize conditions, eligibility, rounds/pools, photo-rights/license scope in official rules text, and whether AI-generated entries are restricted. Tracked in [Unknowns & open questions](unknowns-and-questions.md).
+
+## Entry-profile search log
+
+2027-01-01 ~4:48 PM ET: web/social searches for public `photography.maxim.com/t/` vote links mentioning this competition (plus prize/destination terms) found no entrant profile in this competition. Fourteen candidate profile IDs from general Maxim vote posts were checked read-only with `research/maxim_crawler.py`; their pools were Paradise/Flash/Contrast or empty — none Passport/Focus. Standings remain **Unknown** until a public entry profile is found; contributions welcome via Discussions.
