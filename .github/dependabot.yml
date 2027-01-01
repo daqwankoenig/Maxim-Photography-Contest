@@ -1,0 +1,14 @@
+# Dependabot version updates.
+# Scripts in this repo are pure Python stdlib (no requirements.txt /
+# pyproject.toml), so there is no pip ecosystem to watch yet. Add a
+# pip entry here if Python dependencies are ever introduced.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "ci"
