@@ -57,6 +57,16 @@ links are to the public posts. Counter-reports are included. See
   250-follower entrant and argued serious competitions should be blind-judged.
   Source: https://www.reddit.com/r/PhotographyAdvice/comments/1xhx09d/comment/19siteu56s5d1/
 
+- **"Are Maxim contests real?"** An r/AskPhotography entrant (Contrast, via an
+  Instagram ad) asked whether a judge would rate their photo. Top reply calls
+  it a marketing campaign to drive clicks/engagement: models posting daily
+  top-percent claims, always a new threshold, "no payoff, no gigs, no
+  contracts." A contest-organizer commenter advises checking entry fees,
+  rights claimed over all entries, and whether past winners are published
+  with names/photos. Another commenter links the 2018 NY Post piece and
+  Facebook warning posts. Source:
+  https://www.reddit.com/r/AskPhotography/comments/1xykg91/comment/19srz23iyrsdc/
+
 ## Recurring themes (allegations, not findings)
 
 1. Advancement tracks spending/audience size more than merit.
