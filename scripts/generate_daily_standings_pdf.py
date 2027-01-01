@@ -6,13 +6,13 @@ Pure standard library: the PDF is written by hand, no pip installs needed.
     python3 scripts/generate_daily_standings_pdf.py [--date YYYY-MM-DD]
             [--output PATH] [--repo-root PATH]
 
-Reads the latest snapshot per competition/round/pool from
-data/snapshots.csv and competition dates from data/competitions.csv.
-
-Absolute vote totals are NOT published by Maxim (totalVotesCount is null
-in the profile payload), so the Total votes column always reads
-"Not published". Only relative gaps are shown; never invent totals.
-Unknown stays Unknown.
+Neutral public release: a cover page plus one page per competition with
+confirmed standings in data/snapshots.csv (latest snapshot per pool,
+earlier rounds of the same pool superseded). Pool names from the data are
+never printed; groups get neutral numbered labels. No contestant is
+highlighted. Rank, contestant, and profile link only -- no vote gaps or
+totals (absolute totals are not published by Maxim). Competitions with
+no confirmed standings are omitted and noted on the cover.
 """
 import argparse
 import csv
@@ -81,11 +81,6 @@ def cutoff_rank(rows):
             return int(m.group(1))
     return None
 
-
-def fmt_gap(value, rank):
-    if value is None or str(value).strip() == "":
-        return "-" if rank == 1 else "Unknown"
-    return str(value).strip()
 
 
 class Pdf:
@@ -219,36 +214,73 @@ class Pdf:
         return bytes(out)
 
 
+STAGE_ORDER = ["Top 20", "Top 15", "Top 10", "Entry Round Finals",
+               "Entry Round Victory Lap", "Round 2", "Quarterfinals",
+               "Quarterfinals Wild Card", "Semi-Finals",
+               "Semi-Finals Wild Card", "Finals", "Finals Wild Card",
+               "Championship Interview"]
+
+
+def current_pools(pools):
+    """Drop earlier-round snapshots of a pool once a later round exists."""
+    best = {}
+    for item in pools:
+        (comp, rnd, pool), checked, rows = item
+        stage = STAGE_ORDER.index(rnd) if rnd in STAGE_ORDER else -1
+        key = (comp, pool)
+        if key not in best or stage > best[key][0]:
+            best[key] = (stage, item)
+    return [item for _, item in best.values()]
+
+
 def build_pdf(date_str, competitions, pools):
     comp_by_id = {c["competition_id"]: c for c in competitions}
-    pdf = Pdf("Daily standings")
-    pdf.line("Maxim Photography Contest - Daily Standings", 17, bold=True)
-    pdf.line(f"{date_str} (America/New_York)", 10)
+    pools = current_pools(pools)
+    by_comp = defaultdict(list)
+    for item in pools:
+        by_comp[item[0][0]].append(item)
+    pdf = Pdf("Confirmed standings")
+    pdf.line("Maxim Photography Competitions", 19, bold=True, space_before=60)
+    pdf.line("Confirmed Standings", 19, bold=True)
+    pdf.line(f"{date_str} (America/New_York)", 11, space_before=10)
     pdf.rule(1.2)
-    for (comp_id, rnd, pool), checked, rows in pools:
+    pdf.line("Public standings snapshot, one page per competition with", 10.5, space_before=8)
+    pdf.line("confirmed standings. Rank, contestant, and profile link only.", 10.5)
+    pdf.line("Vote totals and gaps are not published in this release.", 10.5)
+    omitted = [c["name"] for c in competitions if c["competition_id"] not in by_comp]
+    if omitted:
+        pdf.line("Omitted (no confirmed standings yet): " + ", ".join(omitted), 10.5, space_before=10)
+    pdf.line("Source: public Maxim profiles/leaderboards; see repository", 9.5, space_before=16)
+    pdf.line("data/snapshots.csv for checked times and confidence grades.", 9.5)
+    for comp_id in sorted(by_comp):
+        comp_pools = sorted(by_comp[comp_id], key=lambda p: (-len(p[2]), p[0][1]))
         name = comp_by_id.get(comp_id, {}).get("name", comp_id)
         url = COMPETITION_URLS.get(comp_id, "")
-        pdf.ensure(60)
-        y = pdf.y - 14
-        pdf.line(f"{name} - {rnd} - {pool}", 13, bold=True, space_before=14)
+        pdf.new_page()
+        pdf.line(name, 17, bold=True)
+        pdf.line(f"Confirmed standings - {date_str} (America/New_York)", 10)
         if url:
-            pdf.link(MARGIN, y, 320, url, h=14)
+            pdf.link(MARGIN, pdf.y - 13, 340, url)
             pdf.line(url, 8.5)
-            pdf.link(MARGIN, pdf.y + 13, 320, url)
-        cut = cutoff_rank(rows)
-        pdf.table_header()
-        for r in rows:
-            rank = int(r["rank"])
-            profile = r.get("profile_url") or ""
-            row_y = pdf.y
-            pdf.table_row([rank, r["contestant"], profile.replace("https://","")],
-                          bold=(rank == 1))
-            if profile:
-                pdf.link(MARGIN + 228, row_y - 15, 288, profile)
-            if cut and rank == cut and rank < max(int(x["rank"]) for x in rows):
-                pdf.rule(1.4)
+        pdf.rule(1.2)
+        group_no = defaultdict(int)
+        for (cid, rnd, pool), checked, rows in comp_pools:
+            group_no[rnd] += 1
+            pdf.ensure(60)
+            pdf.line(f"{rnd} - Group {group_no[rnd]}", 12.5, bold=True, space_before=12)
+            pdf.line(f"Checked {checked:%Y-%m-%d %H:%M} ET - {len(rows)} contestant(s) listed", 8.5)
+            cut = cutoff_rank(rows)
+            pdf.table_header()
+            for r in rows:
+                rank = int(r["rank"])
+                profile = r.get("profile_url") or ""
+                row_y = pdf.y
+                pdf.table_row([rank, r["contestant"], profile.replace("https://", "")])
+                if profile:
+                    pdf.link(MARGIN + 228, row_y - 15, 288, profile)
+                if cut and rank == cut and rank < max(int(x["rank"]) for x in rows):
+                    pdf.rule(1.4)
     return pdf.render()
-
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -278,7 +310,7 @@ def main(argv=None):
     output.write_bytes(build_pdf(date_str, competitions, pools))
     print(f"Wrote {output} ({output.stat().st_size} bytes, {len(pools)} pools)")
     for (comp_id, rnd, pool), checked, rows in pools:
-        print(f"  {comp_id} / {rnd} / {pool}: {len(rows)} rows, "
+        print(f"  {comp_id} / {rnd}: {len(rows)} rows, "
               f"checked {checked:%Y-%m-%d %H:%M} ET")
     return 0
 
