@@ -31,6 +31,10 @@ Every factual claim carries, where feasible, a **value, source, date/time checke
 - [Legitimacy assessment](docs/legitimacy.md) — evidence for and against, dated verdict
 - [Legal & ethics](docs/legal-and-ethics.md) — contest law, disclosure, photo rights, ethics framework, options for entrants (not legal advice)
 - [Paradise in Frame](docs/paradise-in-frame.md) — prize, judges summary, leaderboard snapshots, vote-gap map
+- [Flash](docs/flash.md) — prize, dates, tracked pools, unknowns
+- [Contrast](docs/contrast.md) — prize, dates, tracked pools, unknowns
+- [Passport](docs/passport.md) — prize, status, unknowns (no confirmed standings yet)
+- [Focus](docs/focus.md) — prize, status, unknowns (no confirmed standings yet)
 - [Judges & brands](docs/judges-and-brands.md) — verified judges, Maxim, Maxim Next, IVY Swimwear
 - [Competitors](docs/competitors.md) — public leaderboard names and graded social accounts
 - [Methodology](docs/methodology.md) — evidence standards and privacy rules
