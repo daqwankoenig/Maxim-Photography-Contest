@@ -1,2 +1,44 @@
-# Maxim-Photography-Contest
-Independent, evidence-graded research documenting how Maxim photography competitions work and whether the platform delivers — confirmed facts, sources, dates, and open questions.
+# Maxim Photography Contest
+
+Independent, evidence-graded research documenting how Maxim's photography competitions work — and, over time, whether they deliver what they advertise.
+
+**Status as of January 1, 2027:** Paradise in Frame, Contrast, Flash, and Maxim Passport were all still running, with no Maxim photography grand-prize winner found yet. This repository tracks the system as results come in.
+
+## Purpose
+
+Maxim's photography competitions (Paradise in Frame, Flash, Contrast, Passport) are new, vote-driven, and thinly documented in public. Entrants reasonably ask: Is this real? How does advancement actually work? Who are the judges? Has anyone won? What happens to my photos?
+
+This repo collects **confirmed information** — dated, sourced, and graded by confidence — so anyone can check the platform against its own claims over time. It is maintained by an entrant (competing as **igzakt** in Paradise in Frame) with research assistance, from public sources only.
+
+## How to read this repo
+
+Every factual claim carries, where feasible, a **value, source, date/time checked (America/New_York), and confidence grade**:
+
+| Grade | Meaning |
+|---|---|
+| **Confirmed** | Official source, or a person's own public link/statement tying the account/fact to the contest |
+| **Exact-handle likely** | Handle exactly matches the contest display name; no official cross-link found |
+| **Name-match possible** | Same name and plausible context; identity **not** established |
+| **Weak** | A lead only; do not rely on it |
+| **No candidate found** | Searches stated found nothing — not proof of absence |
+| **Failed-blocked** | The check itself failed (login wall, fetch error); logged as failed, never as absence |
+
+**Unknown stays Unknown.** Possible matches are never presented as confirmed identities. Snapshots are append-only; corrections are new dated entries, not edits to history. Discrepancies between sources are preserved, not averaged away.
+
+## Index
+
+- [How it works](docs/how-it-works.md) — competitions, rounds, voting, paid votes, parallel pools, gaps, prizes, dates
+- [Legitimacy assessment](docs/legitimacy.md) — evidence for and against, dated verdict
+- [Paradise in Frame](docs/paradise-in-frame.md) — prize, judges summary, leaderboard snapshots, vote-gap map
+- [Judges & brands](docs/judges-and-brands.md) — verified judges, Maxim, Maxim Next, IVY Swimwear
+- [Competitors](docs/competitors.md) — public leaderboard names and graded social accounts
+- [Methodology](docs/methodology.md) — evidence standards and privacy rules
+- [Repository workflow](docs/repository-workflow.md) — branch, pull request, checks, merge, verify
+- [Timeline](docs/timeline.md) — dated research log
+- [Unknowns & open questions](docs/unknowns-and-questions.md)
+- [Research tools](research/research-snippet.md) — read-only vote-gap extraction snippet and safety notes
+- [Contributing](CONTRIBUTING.md)
+
+## Disclaimer
+
+This is **independent research, not affiliated with, endorsed by, or sponsored by Maxim, Maxim Next, or IVY Swimwear**. Contest details change; judges are listed by Maxim as "subject to change." Follower counts and standings are dated snapshots. Nothing here is legal or financial advice. Corrections with sources are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
