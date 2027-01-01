@@ -42,3 +42,9 @@ Every factual claim carries, where feasible, a **value, source, date/time checke
 ## Disclaimer
 
 This is **independent research, not affiliated with, endorsed by, or sponsored by Maxim, Maxim Next, or IVY Swimwear**. Contest details change; judges are listed by Maxim as "subject to change." Follower counts and standings are dated snapshots. Nothing here is legal or financial advice. Corrections with sources are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+Documentation and research content: [Creative Commons Attribution 4.0
+International (CC BY 4.0)](LICENSE) — share and adapt with credit and a note
+of changes. Code (including the research snippet): [MIT](LICENSE-CODE).
