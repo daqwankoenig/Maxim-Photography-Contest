@@ -4,6 +4,8 @@
 
 It does not appear to be an impersonator/scam site. It is also not a traditional judged photography contest, and as of this writing there is no public evidence that Maxim has ever paid a photography grand prize, because these appear to be its first photography competitions and all were still running.
 
+Maxim's operative legal texts (Site Terms, Privacy Policy, Official Rules) are archived with dated snapshots and change tracking in [`legal/`](../legal/README.md); see also [Legal and ethical implications](legal-and-ethics.md).
+
 ## Evidence it is genuinely Maxim's
 
 - The landing page (maxim-competitions.com/paradise-in-frame) sends registration to `photography.maxim.com`, a Maxim subdomain. Checked Dec 30, 2026.
@@ -17,7 +19,7 @@ It does not appear to be an impersonator/scam site. It is also not a traditional
 - **No photography winner yet.** As of Dec 30, 2026 – Jan 1, 2027, no grand-prize winner of Paradise in Frame, Flash, Contrast, or Passport was found. Entrants posting "I won" had generally won a group/round, not a grand prize. The first real test is whether the advertised contracts/prizes are delivered in 2027.
 - **Paid votes.** Advancement before the final interview is by public voting, and extra votes are sold in bundles. Paid support can outweigh photographic merit. Public comment threads (Jan 1, 2027) include entrants and observers criticizing exactly this; one unverified allegation claimed a late-round paywall and a drop from 1st to 11th in a different competition — **allegation only, not verified**, logged because late-round paid surges are a foreseeable dynamic of the format.
 - **Hidden totals.** Absolute vote counts are not displayed; only ranks (and, in page payload data, adjacent gaps). Entrants cannot audit their own totals publicly.
-- **Photo license unclear.** Full official rules not retrieved; only a medium-confidence bot answer (ownership retained, marketing license granted). See [How it works](how-it-works.md#photo-rights).
+- **Photo license is broad.** The official rules (captured 2027-01-01, see [legal snapshots](../legal/README.md)) grant an unlimited, worldwide, irrevocable, perpetual, royalty-free, sublicensable license — far broader than the earlier medium-confidence bot answer suggested. See [How it works](how-it-works.md#photo-rights).
 - **Prize-figure discrepancies.** Some entrant prize banners read $15,000 for Paradise/Flash versus $20,000 advertised on official pages (observed Jan 1, 2027, banner-image read). Unresolved.
 - **Display anomalies.** "Out of 15" profiles with 25-person leaderboards; some leaderboard profile links returning "Model not found" (Dec 30, 2026); simplified rounds dialog conflicting with the detailed roadmap. These suggest a young platform, not necessarily bad faith.
 - **Transparency questions unanswered publicly.** Commenters asking who the judges are / what the criteria are had no visible official answer in the thread checked Jan 1, 2027 (judges are in fact published on the contest page).
