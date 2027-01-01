@@ -27,24 +27,37 @@ Every factual claim carries, where feasible, a **value, source, date/time checke
 
 ## Index
 
+### Competitions
+
+One page per competition — prize, dates, tracked pools, and unknowns:
+
+- [Paradise in Frame — competition page](docs/paradise-in-frame.md) — prize, judges summary, tracked pools, unknowns
+- [Flash — competition page](docs/flash.md) — prize, dates, tracked pools, unknowns
+- [Contrast — competition page](docs/contrast.md) — prize, dates, tracked pools, unknowns
+- [Passport — competition page](docs/passport.md) — prize, status, unknowns (no confirmed standings yet)
+- [Focus — competition page](docs/focus.md) — prize, status, unknowns (no confirmed standings yet)
+
+### Research
+
 - [How it works](docs/how-it-works.md) — competitions, rounds, voting, paid votes, parallel pools, gaps, prizes, dates
 - [Legitimacy assessment](docs/legitimacy.md) — evidence for and against, dated verdict
 - [Legal & ethics](docs/legal-and-ethics.md) — contest law, disclosure, photo rights, ethics framework, options for entrants (not legal advice)
-- [Paradise in Frame](docs/paradise-in-frame.md) — prize, judges summary, tracked pools, unknowns
-- [Flash](docs/flash.md) — prize, dates, tracked pools, unknowns
-- [Contrast](docs/contrast.md) — prize, dates, tracked pools, unknowns
-- [Passport](docs/passport.md) — prize, status, unknowns (no confirmed standings yet)
-- [Focus](docs/focus.md) — prize, status, unknowns (no confirmed standings yet)
 - [Judges & brands](docs/judges-and-brands.md) — verified judges, Maxim, Maxim Next, IVY Swimwear
-- [Participants & standings data](docs/participants.md) — how participants/snapshots data works, coverage, privacy rules
-- [Methodology](docs/methodology.md) — evidence standards and privacy rules
-- [Repository workflow](docs/repository-workflow.md) — branch, pull request, checks, merge, verify
 - [Timeline](docs/timeline.md) — dated research log
 - [Community reports](docs/community-reports.md) — entrant/voter allegations and counter-reports, labeled as such
-- [Historical results](docs/history.md) — machine-readable archive in `data/`: snapshots, round results, final placements, winners
 - [Unknowns & open questions](docs/unknowns-and-questions.md)
+
+### Reference
+
+- [Participants & standings data](docs/participants.md) — how participants/snapshots data works, coverage, privacy rules
+- [Historical results](docs/history.md) — machine-readable archive in `data/`: snapshots, round results, final placements, winners
+- [Methodology](docs/methodology.md) — evidence standards and privacy rules
 - [Research tools](research/research-snippet.md) — read-only payload research snippet and safety notes
-- [Contributing](CONTRIBUTING.md)
+
+### Contributing
+
+- [Contributing](CONTRIBUTING.md) — how to collaborate, evidence and privacy standards
+- [Repository workflow](docs/repository-workflow.md) — branch, pull request, checks, merge, verify
 
 ## Daily standings PDF
 
