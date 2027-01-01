@@ -35,8 +35,8 @@ when a competition ends we can answer: **where did everyone land?**
 - Times are America/New_York (`checked_at_et`), `YYYY-MM-DD HH:MM`.
 - `rank` is within the named round and pool. Parallel pools are separate
   `pool` values; ranks across pools are not comparable.
-- Vote gaps are relative only. Absolute vote totals are Unknown unless an
-  official source publishes them; state the gap method in `notes`.
+- Absolute vote totals are Unknown unless an official source publishes
+  them; vote-gap values are not published in this archive.
 - Contestant names are Maxim leaderboard display names. A row does not claim
   a real-world identity.
 - Public information only: no personal emails, phones, or precise locations.
@@ -48,7 +48,7 @@ when a competition ends we can answer: **where did everyone land?**
 grep '^paradise-in-frame,' data/final_results.csv
 
 # One contestant's full history
-grep -i 'igzakt' data/snapshots.csv data/round_results.csv data/final_results.csv
+grep -i '<display-name>' data/snapshots.csv data/round_results.csv data/final_results.csv
 
 # Validate the archive before opening a PR
 python3 scripts/validate_data.py
