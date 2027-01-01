@@ -27,9 +27,16 @@ ET = ZoneInfo("America/New_York")
 PAGE_W, PAGE_H = 612, 792  # US Letter, points
 MARGIN = 48
 CONTENT_W = PAGE_W - 2 * MARGIN
-# rank, contestant, gap to rank above, votes behind first, total votes
-COLUMNS = [("Rank", 40), ("Contestant", 176), ("Gap to above", 92),
-           ("Behind 1st", 92), ("Total votes", 116)]
+# rank, contestant, profile link, gap to rank above, votes behind first
+COLUMNS = [("Rank", 36), ("Contestant", 140), ("Profile", 190),
+           ("Gap", 70), ("Behind 1st", 80)]
+COMPETITION_URLS = {
+    "paradise-in-frame": "https://maxim-competitions.com/paradise-in-frame",
+    "flash": "https://maxim-competitions.com/flash",
+    "contrast": "https://maxim-competitions.com/contrast",
+    "passport": "https://maxim-competitions.com/passport",
+    "focus": "https://maxim-competitions.com/focus",
+}
 
 
 def parse_checked(value):
@@ -87,6 +94,7 @@ class Pdf:
 
     def __init__(self, footer):
         self.pages = []
+        self.links = []
         self.footer = footer
         self.new_page()
 
@@ -94,6 +102,7 @@ class Pdf:
         self.ops = []
         self.y = PAGE_H - MARGIN
         self.pages.append(self.ops)
+        self.links.append([])
 
     def ensure(self, height):
         if self.y - height < MARGIN + 28:
@@ -124,6 +133,9 @@ class Pdf:
         self.ops.append(
             f"{weight} w {MARGIN} {self.y:.1f} m {PAGE_W - MARGIN} {self.y:.1f} l S")
         self.y -= 8
+
+    def link(self, x, y, w, url, h=12):
+        self.links[-1].append((x, y - 2, x + w, y + h, url))
 
     def table_header(self):
         self.ensure(22)
@@ -171,13 +183,24 @@ class Pdf:
             content_ids.append(add(b"<< /Length " + str(len(stream)).encode()
                                    + b" >>\nstream\n" + stream + b"\nendstream"))
             page_ids.append(None)  # filled below, after Pages object exists
-        pages_id = len(objects) + len(page_ids) + 1
+        # Page objects reference the Pages object; reserve its id by
+        # counting annot+page objects that will be added before it.
+        annot_count = sum(len(l) for l in self.links)
+        pages_id = len(objects) + annot_count + len(page_ids) + 1
         for i, cid in enumerate(content_ids):
+            annots = ""
+            if self.links[i]:
+                refs = []
+                for x1, y1, x2, y2, url in self.links[i]:
+                    refs.append(add(
+                        f"<< /Type /Annot /Subtype /Link /Rect [{x1:.1f} {y1:.1f} {x2:.1f} {y2:.1f}] "
+                        f"/Border [0 0 0] /A << /S /URI /URI ({self.esc(url)}) >> >>"))
+                annots = " /Annots [" + " ".join(f"{r} 0 R" for r in refs) + "]"
             page_ids[i] = add(
                 f"<< /Type /Page /Parent {pages_id} 0 R "
                 f"/MediaBox [0 0 {PAGE_W} {PAGE_H}] "
                 f"/Resources << /Font << /F1 {font1} 0 R /F2 {font2} 0 R >> >> "
-                f"/Contents {cid} 0 R >>")
+                f"/Contents {cid} 0 R{annots} >>")
         kids = " ".join(f"{pid} 0 R" for pid in page_ids)
         assert add(f"<< /Type /Pages /Kids [{kids}] /Count {len(page_ids)} >>") == pages_id
         catalog = add(f"<< /Type /Catalog /Pages {pages_id} 0 R >>")
@@ -199,55 +222,34 @@ class Pdf:
 
 def build_pdf(date_str, competitions, pools):
     comp_by_id = {c["competition_id"]: c for c in competitions}
-    pdf = Pdf("Source: data/snapshots.csv + data/competitions.csv | "
-              "Absolute vote totals are not published by Maxim")
+    pdf = Pdf("Daily standings | Total votes are not published by Maxim")
     pdf.line("Maxim Photography Contest - Daily Standings", 17, bold=True)
-    pdf.line(f"{date_str} (America/New_York)", 11)
-    pdf.line("Latest recorded snapshot per competition / round / pool. "
-             "Gaps are relative votes; total votes are not published.", 9.5)
+    pdf.line(f"{date_str} (America/New_York)  |  Total votes: not published by Maxim; gaps are relative.", 10)
     pdf.rule(1.2)
-
-    pdf.line("Competition dates", 13, bold=True, space_before=4)
-    for c in competitions:
-        dates = (f"Registration {c.get('registration_start') or 'Unknown'} to "
-                 f"{c.get('registration_end') or 'Unknown'}; winner announced "
-                 f"{c.get('winner_announced_date') or 'Unknown'}; "
-                 f"status {c.get('status') or 'Unknown'}")
-        pdf.line(c["name"], 10.5, bold=True, space_before=3)
-        pdf.line(dates, 9.5, x=MARGIN + 14)
-
     for (comp_id, rnd, pool), checked, rows in pools:
-        comp = comp_by_id.get(comp_id, {})
-        name = comp.get("name", comp_id)
+        name = comp_by_id.get(comp_id, {}).get("name", comp_id)
+        url = COMPETITION_URLS.get(comp_id, "")
+        pdf.ensure(60)
+        y = pdf.y - 14
         pdf.line(f"{name} - {rnd} - {pool}", 13, bold=True, space_before=14)
-        sources = sorted({r["source"] for r in rows if r.get("source")})
-        confidences = sorted({r["confidence"] for r in rows if r.get("confidence")})
-        pdf.line(f"Checked {checked:%Y-%m-%d %H:%M} ET | "
-                 f"Source: {'; '.join(sources) or 'Unknown'} | "
-                 f"Confidence: {'; '.join(confidences) or 'Unknown'}", 8.5)
+        if url:
+            pdf.link(MARGIN, y, 320, url, h=14)
+            pdf.line(url, 8.5)
+            pdf.link(MARGIN, pdf.y + 13, 320, url)
         cut = cutoff_rank(rows)
-        if cut:
-            pdf.line(f"Cutoff: top {cut} advance (line below rank {cut}).", 9)
         pdf.table_header()
         for r in rows:
             rank = int(r["rank"])
-            pdf.table_row([
-                rank,
-                r["contestant"],
-                fmt_gap(r.get("gap_to_rank_above"), rank),
-                fmt_gap(r.get("votes_behind_first"), rank),
-                "Not published",
-            ], bold=(rank == 1))
+            profile = r.get("profile_url") or ""
+            row_y = pdf.y
+            pdf.table_row([rank, r["contestant"], profile.replace("https://",""),
+                           fmt_gap(r.get("gap_to_rank_above"), rank),
+                           fmt_gap(r.get("votes_behind_first"), rank)],
+                          bold=(rank == 1))
+            if profile:
+                pdf.link(MARGIN + 176, row_y - 15, 190, profile)
             if cut and rank == cut and rank < max(int(x["rank"]) for x in rows):
                 pdf.rule(1.4)
-                pdf.line(f"--- top-{cut} cutoff ---", 8.5, x=MARGIN + 40)
-        notes = sorted({r["notes"] for r in rows if r.get("notes")})
-        for note in notes:
-            pdf.line(f"Note: {note}", 8.5)
-
-    pdf.line("Unknown stays Unknown. Possible matches are never presented as "
-             "confirmed identities. Independent research; not affiliated with "
-             "Maxim, Maxim Next, or IVY Swimwear.", 8.5, space_before=14)
     return pdf.render()
 
 
