@@ -1,0 +1,56 @@
+name: Correction
+description: Something in the docs is wrong or outdated
+title: "[Correction] "
+labels: ["correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Corrections are append-only: we add a dated entry superseding the old
+        claim rather than rewriting history. Public information only — no
+        private personal data.
+  - type: input
+    id: location
+    attributes:
+      label: Where is the claim?
+      description: File and section, e.g. docs/legitimacy.md — prize discrepancy
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: What does it currently say?
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: What should it say?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source (URL)
+      description: Official or primary source preferred.
+    validations:
+      required: true
+  - type: input
+    id: checked
+    attributes:
+      label: Date/time checked (with timezone)
+      placeholder: "2027-01-02 3:00 PM America/New_York"
+    validations:
+      required: true
+  - type: dropdown
+    id: confidence
+    attributes:
+      label: Confidence grade
+      options:
+        - Confirmed
+        - Exact-handle likely
+        - Name-match possible
+        - Weak
+        - Unknown
+    validations:
+      required: true
