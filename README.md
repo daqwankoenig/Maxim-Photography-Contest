@@ -2,11 +2,11 @@
 
 Independent, evidence-graded research documenting how Maxim's photography competitions work — and, over time, whether they deliver what they advertise.
 
-**Status as of January 1, 2027:** Paradise in Frame, Contrast, Flash, and Maxim Passport were all still running, with no Maxim photography grand-prize winner found yet. This repository tracks the system as results come in.
+**Status as of January 1, 2027:** Paradise in Frame, Contrast, Flash, Maxim Passport, and Focus were all still running, with no Maxim photography grand-prize winner found yet. This repository tracks the system as results come in.
 
 ## Purpose
 
-Maxim's photography competitions (Paradise in Frame, Flash, Contrast, Passport) are new, vote-driven, and thinly documented in public. Entrants reasonably ask: Is this real? How does advancement actually work? Who are the judges? Has anyone won? What happens to my photos?
+Maxim's photography competitions (Paradise in Frame, Flash, Contrast, Passport, Focus) are new, vote-driven, and thinly documented in public. Entrants reasonably ask: Is this real? How does advancement actually work? Who are the judges? Has anyone won? What happens to my photos?
 
 This repo collects **confirmed information** — dated, sourced, and graded by confidence — so anyone can check the platform against its own claims over time. It is maintained by an entrant (competing as **igzakt** in Paradise in Frame) with research assistance, from public sources only.
 

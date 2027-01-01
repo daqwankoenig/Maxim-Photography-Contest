@@ -12,10 +12,25 @@ Maxim runs several photography competitions concurrently, alongside its longer-r
 | **Flash** | $20,000 + Italy trip (billed by Maxim as its "first ever photographer competition") | Running; no winner announced |
 | **Contrast** | $15,000 + Paris trip + camera gear + Maxim feature (black-and-white) | Running; no winner announced |
 | **Passport** | $15,000 + travel assignments (Fiji/London/Dubai as advertised) | Running; no winner announced |
+| **Focus** | $25,000 freelance contract + Iceland/Reykjavik travel assignment (found Jan 1, 2027) | Page live; registration status Unknown; no winner announced |
 
-Sources: maxim-competitions.com competition pages, checked Dec 30–31, 2026. Prize figures vary between banners/pages in some cases — see [Legitimacy](legitimacy.md) and [Unknowns](unknowns-and-questions.md).
+Sources: maxim-competitions.com competition pages, checked Dec 30, 2026–Jan 1, 2027. Passport and Focus were not listed on the photography overview page when checked Jan 1, 2027. Prize figures vary between banners/pages in some cases — see [Legitimacy](legitimacy.md) and [Unknowns](unknowns-and-questions.md).
 
 Entrants commonly compete in several of these at once; a single public profile can show standings in Paradise, Flash, and Contrast simultaneously (observed Dec 30, 2026 – Jan 1, 2027).
+
+## Competition dates
+
+Official landing pages publish **no dates** (checked Jan 1, 2027). The dates below come from competition objects in the page data Maxim's server sent an entrant's browser, captured Jan 1, 2027 (`registrationStart`, `registrationEnd`, `winnerAnnouncedDate`), converted to America/New_York. **Confidence: high for the payload values; medium that the fields mean exactly their names and will not change.** Flash dates are corroborated by an entrant's rules screenshot; Paradise's April 10, 2027 end matches an entrant app recording.
+
+| Competition | Registration start | Registration close | Winner announced |
+|---|---|---|---|
+| Paradise in Frame | Nov 18, 2026, 9:00 PM ET | Apr 10, 2027, 9:00 PM ET | Aug 1, 2027 |
+| Flash | Aug 24, 2026, 9:00 PM ET | Jan 10, 2027, 9:00 PM ET | Apr 22, 2027 |
+| Contrast | Oct 23, 2026, 9:00 PM ET | Mar 14, 2027, 9:00 PM ET | Jul 4, 2027 |
+| Passport | Unknown | Unknown | Unknown |
+| Focus | Unknown | Unknown | Unknown |
+
+Winner announcement falls months after registration close in every dated case — registration close is **not** the winner date. Voting start dates are Unknown; rounds were already running by December 2026. Passport and Focus were absent from the payload, so their dates remain Unknown. Machine-readable version: [`data/competitions.csv`](../data/competitions.csv).
 
 ## Round structure (Paradise in Frame)
 
