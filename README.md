@@ -54,8 +54,10 @@ the competition they want:
 - `standings-YYYY-MM-DD-contrast.pdf`
 - (Passport/Focus files appear once confirmed standings exist)
 
-Full listed standings for every tracked pool, including ranks outside the
-top 10: rank, contestant, and a clickable public profile link. Generate
+Each competition opens with a "Pool leaders" podium infographic showing
+1st, 2nd, and 3rd in every pool, followed by full listed standings for
+every tracked pool, including ranks outside the top 10: rank, contestant,
+and a clickable public profile link. Generate
 them with the standard-library-only script — no pip installs:
 
 ```bash
