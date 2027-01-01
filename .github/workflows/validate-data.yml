@@ -1,0 +1,24 @@
+name: Validate data
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate data
+        run: python scripts/validate_data.py
+      - name: Crawler dry run
+        run: python research/maxim_crawler.py --dry-run
+      - name: Standings PDF help
+        run: python scripts/generate_daily_standings_pdf.py --help
+      - name: Compile Python sources
+        run: python -m py_compile scripts/*.py research/*.py
