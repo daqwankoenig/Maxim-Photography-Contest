@@ -7,7 +7,7 @@ when each round closes, final placement for every known contestant when a
 competition ends, and winner/prize-fulfillment records.
 
 Seeded January 1, 2027 with the Paradise in Frame snapshots observed
-December 30, 2026 – January 1, 2027 (including the January 1 vote-gap map),
+December 30, 2026 – January 1, 2027,
 the parallel-pool observations, and "no grand-prize winner announced" checks
 for Paradise in Frame, Contrast, and Flash.
 

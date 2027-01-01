@@ -61,7 +61,7 @@ Related display anomaly: profiles have said "2nd out of 15" while the leaderboar
 ## Vote totals, gaps, and Hot Streak
 
 - **Absolute vote totals are not publicly displayed.** Leaderboards show rank and name; a profile shows only how many votes the *viewing account* has cast. Verified Dec 30–31, 2026 across the top 10 of one pool.
-- The page data sent to the browser does contain an **adjacent-rank gap** field (`voteGapToAdjacentRank`). Extracted read-only on Jan 1, 2027 — see the [gap map](paradise-in-frame.md#vote-gap-map-january-1-2027) and the [research snippet](../research/research-snippet.md). Gaps are relative differences, not totals; no absolute total for any contestant was found in the payload (`totalVotesCount` was null in sampled entries).
+- The page data sent to the browser does contain an **adjacent-rank gap** field (`voteGapToAdjacentRank`). Confirmed present Jan 1, 2027 via read-only payload research ([research snippet](../research/research-snippet.md)); gap values are not published in this repo. Gaps are relative differences, not totals; no absolute total for any contestant was found in the payload (`totalVotesCount` was null in sampled entries).
 - **Hot Streak** fire icons are qualitative momentum only, not vote counts.
 - Vote types observed in payload data: Free, Credit, Paid, with multiplier/boost fields. A challenge observed Jan 1, 2027: earn 10 public votes in 3 days to receive 15 award votes (fraudulent votes excluded).
 

@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parent.parent
 EXPECTED = {
     "data/competitions.csv": ["competition_id","name","brand_partner","prize_advertised","status","registration_start","registration_end","expected_end","winner","winner_announced_date","source","checked_at_et","notes"],
     "data/participants.csv": ["contestant","profile_id","profile_url","competitions","first_seen","last_seen","notes"],
-    "data/snapshots.csv": ["snapshot_id","checked_at_et","competition_id","round","pool","rank","contestant","profile_id","profile_url","gap_to_rank_above","votes_behind_first","cutoff","source","confidence","notes","supersedes"],
+    "data/snapshots.csv": ["snapshot_id","checked_at_et","competition_id","round","pool","rank","contestant","profile_id","profile_url","cutoff","source","confidence","notes","supersedes"],
     "data/round_results.csv": ["competition_id","round","pool","contestant","final_rank","advanced_to","eliminated","round_ended_et","source","checked_at_et","confidence","notes","supersedes"],
     "data/final_results.csv": ["competition_id","contestant","profile_id","profile_url","final_placement","furthest_round","eliminated_round","prize_won","source","checked_at_et","confidence","notes","supersedes"],
     "data/winners.csv": ["competition_id","winner","profile_id","profile_url","announced_date","prize","prize_fulfilled","fulfillment_evidence","source","checked_at_et","confidence","notes"],
@@ -39,9 +39,6 @@ for rel, header in EXPECTED.items():
             seen.add(key)
             if not row["rank"].isdigit() or int(row["rank"]) < 1:
                 errors.append(f"{rel}:{n}: rank must be a positive integer")
-            for field in ("gap_to_rank_above", "votes_behind_first"):
-                if row[field] and not row[field].isdigit():
-                    errors.append(f"{rel}:{n}: {field} must be a non-negative integer or blank")
     print(f"{rel}: {len(rows)} rows")
 
 if errors:
