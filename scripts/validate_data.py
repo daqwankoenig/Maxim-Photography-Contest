@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 EXPECTED = {
-    "data/competitions.csv": ["competition_id","name","brand_partner","prize_advertised","status","expected_end","winner","winner_announced_date","source","checked_at_et","notes"],
+    "data/competitions.csv": ["competition_id","name","brand_partner","prize_advertised","status","registration_start","registration_end","expected_end","winner","winner_announced_date","source","checked_at_et","notes"],
     "data/participants.csv": ["contestant","profile_id","profile_url","competitions","first_seen","last_seen","notes"],
     "data/snapshots.csv": ["snapshot_id","checked_at_et","competition_id","round","pool","rank","contestant","profile_id","profile_url","gap_to_rank_above","votes_behind_first","cutoff","source","confidence","notes","supersedes"],
     "data/round_results.csv": ["competition_id","round","pool","contestant","final_rank","advanced_to","eliminated","round_ended_et","source","checked_at_et","confidence","notes","supersedes"],

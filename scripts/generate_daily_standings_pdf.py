@@ -6,9 +6,11 @@ Pure standard library: the PDF is written by hand, no pip installs needed.
     python3 scripts/generate_daily_standings_pdf.py [--date YYYY-MM-DD]
             [--output PATH] [--repo-root PATH]
 
-Neutral public release: a cover page plus one page per competition with
+Neutral public release: a cover page plus a section per competition with
 confirmed standings in data/snapshots.csv (latest snapshot per pool,
-earlier rounds of the same pool superseded). Pool names from the data are
+earlier rounds of the same pool superseded), paginating as needed so
+every listed contestant appears, including ranks outside the top 10
+(wild-card routes can still move them up). Pool names from the data are
 never printed; groups get neutral numbered labels. No contestant is
 highlighted. Rank, contestant, and profile link only -- no vote gaps or
 totals (absolute totals are not published by Maxim). Competitions with
@@ -226,7 +228,9 @@ def current_pools(pools):
     best = {}
     for item in pools:
         (comp, rnd, pool), checked, rows = item
-        stage = STAGE_ORDER.index(rnd) if rnd in STAGE_ORDER else -1
+        norm = rnd.replace("Semi-Final ", "Semi-Finals ").replace(
+            "Quarterfinal ", "Quarterfinals ")
+        stage = STAGE_ORDER.index(norm) if norm in STAGE_ORDER else -1
         key = (comp, pool)
         if key not in best or stage > best[key][0]:
             best[key] = (stage, item)
@@ -244,8 +248,9 @@ def build_pdf(date_str, competitions, pools):
     pdf.line("Confirmed Standings", 19, bold=True)
     pdf.line(f"{date_str} (America/New_York)", 11, space_before=10)
     pdf.rule(1.2)
-    pdf.line("Public standings snapshot, one page per competition with", 10.5, space_before=8)
-    pdf.line("confirmed standings. Rank, contestant, and profile link only.", 10.5)
+    pdf.line("Public standings snapshot: every listed contestant in each", 10.5, space_before=8)
+    pdf.line("confirmed pool, including ranks outside the top 10. Rank,", 10.5)
+    pdf.line("contestant, and profile link only.", 10.5)
     pdf.line("Vote totals and gaps are not published in this release.", 10.5)
     omitted = [c["name"] for c in competitions if c["competition_id"] not in by_comp]
     if omitted:
