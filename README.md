@@ -44,17 +44,27 @@ Every factual claim carries, where feasible, a **value, source, date/time checke
 
 ## Daily standings PDF
 
-Generate a simple standings PDF (latest snapshot per competition/round/pool,
-rank, gap to the rank above, votes behind first, competition dates) with the
-standard-library-only script — no pip installs:
+Each daily GitHub Release carries a bundled standings PDF plus a separate
+PDF per competition with confirmed standings, so readers can download only
+the competition they want:
+
+- `standings-YYYY-MM-DD.pdf` — all competitions
+- `standings-YYYY-MM-DD-paradise-in-frame.pdf`
+- `standings-YYYY-MM-DD-flash.pdf`
+- `standings-YYYY-MM-DD-contrast.pdf`
+- (Passport/Focus files appear once confirmed standings exist)
+
+Full listed standings for every tracked pool, including ranks outside the
+top 10: rank, contestant, and a clickable public profile link. Generate
+them with the standard-library-only script — no pip installs:
 
 ```bash
-python3 scripts/generate_daily_standings_pdf.py            # today (ET)
-python3 scripts/generate_daily_standings_pdf.py --date 2027-01-01 --output standings.pdf
+python3 scripts/generate_daily_standings_pdf.py            # today (ET), releases/
+python3 scripts/generate_daily_standings_pdf.py --date 2027-01-01 --output-dir releases
 ```
 
-Absolute vote totals are **not published** by Maxim, so the PDF's Total votes
-column always reads "Not published"; only relative gaps are shown.
+Absolute vote totals are **not published** by Maxim, and vote gaps are not
+included in the PDFs.
 
 ## Disclaimer
 
