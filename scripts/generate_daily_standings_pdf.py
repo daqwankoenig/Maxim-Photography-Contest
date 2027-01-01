@@ -28,8 +28,7 @@ PAGE_W, PAGE_H = 612, 792  # US Letter, points
 MARGIN = 48
 CONTENT_W = PAGE_W - 2 * MARGIN
 # rank, contestant, profile link, gap to rank above, votes behind first
-COLUMNS = [("Rank", 36), ("Contestant", 140), ("Profile", 190),
-           ("Gap", 70), ("Behind 1st", 80)]
+COLUMNS = [("Rank", 48), ("Contestant", 180), ("Profile", 288)]
 COMPETITION_URLS = {
     "paradise-in-frame": "https://maxim-competitions.com/paradise-in-frame",
     "flash": "https://maxim-competitions.com/flash",
@@ -222,9 +221,9 @@ class Pdf:
 
 def build_pdf(date_str, competitions, pools):
     comp_by_id = {c["competition_id"]: c for c in competitions}
-    pdf = Pdf("Daily standings | Total votes are not published by Maxim")
+    pdf = Pdf("Daily standings")
     pdf.line("Maxim Photography Contest - Daily Standings", 17, bold=True)
-    pdf.line(f"{date_str} (America/New_York)  |  Total votes: not published by Maxim; gaps are relative.", 10)
+    pdf.line(f"{date_str} (America/New_York)", 10)
     pdf.rule(1.2)
     for (comp_id, rnd, pool), checked, rows in pools:
         name = comp_by_id.get(comp_id, {}).get("name", comp_id)
@@ -242,12 +241,10 @@ def build_pdf(date_str, competitions, pools):
             rank = int(r["rank"])
             profile = r.get("profile_url") or ""
             row_y = pdf.y
-            pdf.table_row([rank, r["contestant"], profile.replace("https://",""),
-                           fmt_gap(r.get("gap_to_rank_above"), rank),
-                           fmt_gap(r.get("votes_behind_first"), rank)],
+            pdf.table_row([rank, r["contestant"], profile.replace("https://","")],
                           bold=(rank == 1))
             if profile:
-                pdf.link(MARGIN + 176, row_y - 15, 190, profile)
+                pdf.link(MARGIN + 228, row_y - 15, 288, profile)
             if cut and rank == cut and rank < max(int(x["rank"]) for x in rows):
                 pdf.rule(1.4)
     return pdf.render()
