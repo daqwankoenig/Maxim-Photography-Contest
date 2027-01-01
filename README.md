@@ -42,6 +42,20 @@ Every factual claim carries, where feasible, a **value, source, date/time checke
 - [Research tools](research/research-snippet.md) — read-only vote-gap extraction snippet and safety notes
 - [Contributing](CONTRIBUTING.md)
 
+## Daily standings PDF
+
+Generate a simple standings PDF (latest snapshot per competition/round/pool,
+rank, gap to the rank above, votes behind first, competition dates) with the
+standard-library-only script — no pip installs:
+
+```bash
+python3 scripts/generate_daily_standings_pdf.py            # today (ET)
+python3 scripts/generate_daily_standings_pdf.py --date 2027-01-01 --output standings.pdf
+```
+
+Absolute vote totals are **not published** by Maxim, so the PDF's Total votes
+column always reads "Not published"; only relative gaps are shown.
+
 ## Disclaimer
 
 This is **independent research, not affiliated with, endorsed by, or sponsored by Maxim, Maxim Next, or IVY Swimwear**. Contest details change; judges are listed by Maxim as "subject to change." Follower counts and standings are dated snapshots. Nothing here is legal or financial advice. Corrections with sources are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
