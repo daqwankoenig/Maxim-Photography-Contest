@@ -5,8 +5,11 @@ advice.** This document asks two questions about Maxim's photography
 competitions (Paradise in Frame, Contrast, Flash): are they being operated
 ethically, and what options do entrants and voters have if they believe they
 were treated unfairly? It separates what is documented, what is alleged, and
-what remains **Unknown** — most importantly the full official rules, which we
-have not located (see [Unknowns](unknowns-and-questions.md)).
+what remains **Unknown**. The full official rules were located and captured
+2027-01-01 from photography.maxim.com/terms; dated snapshots and
+change tracking live in [`legal/`](../legal/README.md) (see also
+[Legitimacy assessment](legitimacy.md) and
+[Unknowns](unknowns-and-questions.md)).
 
 **Short version:** nothing found so far proves these competitions are
 unlawful. Paid-vote advancement sits in a genuine legal gray area between
