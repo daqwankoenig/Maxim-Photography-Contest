@@ -55,6 +55,7 @@ One page per competition — prize, dates, tracked pools, and unknowns:
 - [Data dictionary](docs/data-dictionary.md) — columns, types, coverage, and JSON exports in `data/json/` (`python3 scripts/export_json.py`)
 - [Methodology](docs/methodology.md) — evidence standards and privacy rules
 - [Research tools](research/research-snippet.md) — read-only payload research snippet and safety notes
+- [MCP server](mcp/README.md) — query standings, dates, judges, and winner status from Claude Desktop, Cursor, or any MCP client (read-only, stdlib only)
 
 ### Contributing
 
