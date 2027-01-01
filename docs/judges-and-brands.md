@@ -37,6 +37,17 @@ Checked December 30, 2026, ~10:12–10:30 PM EST, public sources only. Official 
 - Official statement: model photography as expression/story, authenticity — a reused model-directed statement, not a photo rubric.
 - Socials: Instagram [@lexi_thea_](https://www.instagram.com/lexi_thea_/) **Confirmed**.
 
+## Other photography competition panels (checked Jan 1, 2027, ~4:22 PM ET)
+
+Flash, Contrast, Passport, and Focus official landing pages each list the same four judges ("Judges subject to change"):
+
+- **Erick Robinson** — Entertainment & Fashion Photographer
+- **Paul O'Dea** — Maxim Magazine Creative Director
+- **Josh Ryan** — Fashion & Editorial Photographer (also Paradise panel)
+- **Karin Agstam** — Maxim Cover Stylist, Emmy-nominated Producer (also Paradise panel)
+
+Sources: https://maxim-flash.com/ · https://maxim-competitions.com/contrast · https://maxim-competitions.com/passport · https://maxim-competitions.com/focus — Confidence: High as listed. Note: on Contrast/Passport/Focus pages the first judge card's name did not render in text extraction; identity as Erick Robinson is supported by the identical photo/quote and image filename (`photographers-judges-erickr`) matching the named Flash card. Rubrics **Unknown**.
+
 ## Brands
 
 ### Maxim (magazine)
