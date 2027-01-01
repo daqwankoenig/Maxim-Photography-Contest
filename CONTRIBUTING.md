@@ -25,3 +25,10 @@ Corrections and additions are welcome, under the same evidence standards this re
 - Winner announcements from official Maxim sources, with dates
 - Dated leaderboard snapshots from other pools/competitions
 - Corrections to judge/brand facts with sources
+
+## Licensing of contributions
+
+By contributing, you agree that your documentation/research contributions are
+licensed under CC BY 4.0 and any code contributions under the MIT License,
+matching the repository licenses (see LICENSE and LICENSE-CODE). Only
+contribute material you have the right to license this way.
