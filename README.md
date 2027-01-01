@@ -36,6 +36,7 @@ Every factual claim carries, where feasible, a **value, source, date/time checke
 - [Methodology](docs/methodology.md) — evidence standards and privacy rules
 - [Repository workflow](docs/repository-workflow.md) — branch, pull request, checks, merge, verify
 - [Timeline](docs/timeline.md) — dated research log
+- [Community reports](docs/community-reports.md) — entrant/voter allegations and counter-reports, labeled as such
 - [Historical results](docs/history.md) — machine-readable archive in `data/`: snapshots, round results, final placements, winners
 - [Unknowns & open questions](docs/unknowns-and-questions.md)
 - [Research tools](research/research-snippet.md) — read-only vote-gap extraction snippet and safety notes
